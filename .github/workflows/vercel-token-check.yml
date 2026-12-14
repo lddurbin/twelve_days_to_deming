@@ -125,6 +125,9 @@ jobs:
         EXPIRES_ON=$(date -u -d "@${EXPIRES_S}" +'%Y-%m-%d %H:%M UTC')
         DAYS_LEFT=$(( (EXPIRES_S - $(date -u +%s)) / 86400 ))
 
+        if [ "$EXPIRES_S" -le "$(date -u +%s)" ]; then
+          fail "The ${ENVIRONMENT} VERCEL_TOKEN (\`${NAME}\`) expired on ${EXPIRES_ON}."
+        fi
         if [ "$DAYS_LEFT" -lt "$WARN_DAYS" ]; then
           fail "The ${ENVIRONMENT} VERCEL_TOKEN (\`${NAME}\`) expires on ${EXPIRES_ON}, ${DAYS_LEFT} days from now (threshold: ${WARN_DAYS})."
         fi
