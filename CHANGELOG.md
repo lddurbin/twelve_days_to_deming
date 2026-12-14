@@ -11,6 +11,29 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
+### Accessibility
+- The First and Second Project title plates on Days 4, 5, 10 and 11 and the appendix are now real text instead of cropped images, so they can be read by screen readers, searched, and shown crisply at any size and in dark mode. (#971)
+
+### Reader Experience
+- The course's images are re-compressed, so pages with figures load faster, especially on mobile data, with no visible change to any image. (#962)
+
+### Infrastructure & Quality
+- The site now tells browsers it never uses the camera, microphone, location, payments or USB, and keeps every learndeming.org subdomain on HTTPS. (#956)
+- Security researchers can now report a problem privately, through the repository's advisory form, a SECURITY.md policy and learndeming.org/.well-known/security.txt. (#963)
+
+### Fixed
+- A random audit of sixteen of Day 7's paragraphs that the validator had matched *cleanly* found one place the site had drifted from Neave: the Deming quotation closing *Three from BDA Conferences* is a question again, "Who gives a hoot about profit?", with his punctuation around it restored. Checking it against the page turned up two more nearby, now fixed too: the bank's bonus is "(considerable)" in Neave's round brackets rather than square ones, which Neave keeps for his own asides, and John's "There's always a way!" gets back its closing full stop. Nothing in the sample changed a word of what he said. (#926)
+- Day 7's BBC quotation now carries a superscript "a" linked to its approval note, worded as in the source, instead of two empty footnotes and a stray caret. (#944)
+- Appendix links to Day 7 pages 7–8 and 20–23 now open at the first page of the range, and two links restore Neave's original wording. (#973)
+- Eighteen Activity and Pause for Thought boxes that Neave prints in green (no commentary follows) were shown in red on the site; they are now green, matching his Day 1 colour code. (#977)
+- The Contributions from Balaji Reddie approvals note had been rewritten as prose; it now reads as in the source, marked *a* and linked back to the page 35 quotation it covers. (#980)
+- Each Day's "Approvals, Acknowledgments and Information" now sits in one section at the end of the Day, as in the source, with Neave's own letters (Day 1 no longer shows six notes all labelled "a"); every superscript letter links to its note and every note links back to the page it covers. (#981)
+
+### Added
+- Every page's footer now has a "Found an error?" link for reporting a word, number or emphasis that differs from Neave's original, on GitHub (with the page already filled in) or by email. (#982)
+
 ## [0.4.0] - 2026-09-29
 
 ### Reader Experience
