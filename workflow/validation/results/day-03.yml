@@ -1,5 +1,5 @@
 day: 3
-validated_at: 2026-11-14
+validated_at: 2026-12-15
 source_pdf: F.Day.3.13Jan20.pdf
 source_sha256: 8475e848a2b9a0000871aaef39514b07a3dd66525b483f94b11888dc6168ef39
 scorer_version: 422a07addac14f4ec1f805c8dd9877c8303f12f6
@@ -15,14 +15,14 @@ thresholds:
   reference: 0.85
 counts:
   pdf_paragraphs: 288
-  qmd_paragraphs: 337
+  qmd_paragraphs: 332
   matched_cleanly: 196
   altered: 46
   flagged_sentences: 73
   near_certain: 12
   missing: 46
-  unsourced: 25
-  unsourced_sentences: 31
+  unsourced: 24
+  unsourced_sentences: 30
   reference_mismatches: 10
   short_checked: 73
   short_matched: 45
@@ -36,8 +36,8 @@ blocks:
     short: 73
     compared: 288
   qmd:
-    total: 446
+    total: 441
     unreadable: 5
     rejoined: 45
     short: 59
-    compared: 337
+    compared: 332
