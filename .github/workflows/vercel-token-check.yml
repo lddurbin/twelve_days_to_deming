@@ -1,0 +1,135 @@
+name: Vercel Token Check (Weekly)
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    # Monday 06:00 UTC = Monday 18:00 NZT, the same slot as link-check and
+    # release-cadence, so every weekly nudge lands together.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  # Each Vercel deploy environment holds its own VERCEL_TOKEN (#534, #536,
+  # #680), and each token has its own expiry. When one runs out, the CLI
+  # (54.20.1) doesn't say so: a deploy fails with `Project "..." was not
+  # found in the current scope`, which looks like a scope problem (#946,
+  # #947). This job checks each token directly, once a week, so an expired
+  # token turns a weekly run red instead of first showing up as a misleading
+  # deploy failure.
+  #
+  # Read-only. It calls two Vercel REST endpoints and nothing else: no
+  # deploy, no project or log access.
+  #
+  # Like security-txt-expiry in release-cadence.yml, a problem just fails
+  # the run. No tracking issue: the fix is a manual token rotation, and a
+  # failed scheduled run already notifies the repo owner.
+  token:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    strategy:
+      # One bad token must not hide the state of the other two.
+      fail-fast: false
+      matrix:
+        environment: [preview, staging, production]
+    # `deployment: false` reads the environment's secrets without creating
+    # a GitHub deployment, so a weekly check doesn't appear in the
+    # environment's deployment history as if something shipped. The
+    # environments have no required reviewers or wait timers, only branch
+    # policies: staging and production accept runs on main only (#917).
+    # The schedule always runs on main. A manual run from any other branch
+    # fails those two legs before their first step, and only `preview`
+    # gets checked.
+    environment:
+      name: ${{ matrix.environment }}
+      deployment: false
+
+    steps:
+    - name: Check VERCEL_TOKEN is valid and not near expiry
+      env:
+        VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        ENVIRONMENT: ${{ matrix.environment }}
+        # Fail this many days before expiry. Weekly runs give at least
+        # one red run before a token lapses.
+        WARN_DAYS: 14
+      run: |
+        set -euo pipefail
+
+        ROTATE="Rotate it per #946: create a new team-scoped token (\"Lee's projects\", 90 days), then \`gh secret set VERCEL_TOKEN --env ${ENVIRONMENT}\`."
+        MISLEADING="An expired token makes deploys from this environment fail with a misleading 'Project ... was not found in the current scope' error, not a token error."
+
+        fail() {
+          echo "::error title=VERCEL_TOKEN (${ENVIRONMENT})::$1 ${ROTATE} ${MISLEADING}"
+          {
+            echo "### \`${ENVIRONMENT}\`: VERCEL_TOKEN needs rotating"
+            echo ""
+            echo "$1"
+            echo ""
+            echo "${ROTATE}"
+            echo ""
+            echo "${MISLEADING}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+        }
+
+        if [ -z "$VERCEL_TOKEN" ]; then
+          fail "The ${ENVIRONMENT} environment has no VERCEL_TOKEN secret."
+        fi
+
+        # The header goes in on stdin (-H @-), so the token never appears
+        # in a command line or the log.
+        vercel_get() {
+          printf 'Authorization: Bearer %s\n' "$VERCEL_TOKEN" \
+            | curl --silent --show-error --max-time 30 \
+                --output "$2" --write-out '%{http_code}' \
+                -H @- "https://api.vercel.com$1"
+        }
+
+        # Validity: GET /v2/user is the identity check every `vercel` CLI
+        # command makes before anything else (see the preview job's comment
+        # in accessibility.yml), so a token that passes here passes the
+        # deploy's own first call.
+        USER_STATUS=$(vercel_get /v2/user user.json) \
+          || fail "Couldn't reach the Vercel API to check the ${ENVIRONMENT} token."
+        if [ "$USER_STATUS" != "200" ]; then
+          fail "The ${ENVIRONMENT} VERCEL_TOKEN is expired or invalid: GET /v2/user returned HTTP ${USER_STATUS}."
+        fi
+
+        # Expiry: GET /v5/user/tokens/current returns the metadata of the
+        # token making the request, including `expiresAt` in milliseconds
+        # (absent for a token with no expiry). See
+        # https://vercel.com/docs/rest-api/authentication/get-auth-token-metadata
+        # The token is already proven valid above, so if this call fails
+        # the check warns instead of failing.
+        TOKEN_STATUS=$(vercel_get /v5/user/tokens/current token.json) || TOKEN_STATUS="unreachable"
+        if [ "$TOKEN_STATUS" != "200" ]; then
+          echo "::warning title=VERCEL_TOKEN (${ENVIRONMENT})::Token is valid, but its expiry couldn't be read (GET /v5/user/tokens/current returned ${TOKEN_STATUS})."
+          echo "\`${ENVIRONMENT}\`: token valid; expiry unknown (HTTP ${TOKEN_STATUS})." >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+
+        NAME=$(jq -r '.token.name // "unnamed"' token.json)
+        EXPIRES_MS=$(jq -r '(.token.expiresAt // empty) | floor' token.json)
+        if [ -z "$EXPIRES_MS" ]; then
+          echo "\`${ENVIRONMENT}\`: token \`${NAME}\` is valid and has no expiry." >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+
+        EXPIRES_S=$(( EXPIRES_MS / 1000 ))
+        EXPIRES_ON=$(date -u -d "@${EXPIRES_S}" +'%Y-%m-%d %H:%M UTC')
+        DAYS_LEFT=$(( (EXPIRES_S - $(date -u +%s)) / 86400 ))
+
+        if [ "$EXPIRES_S" -le "$(date -u +%s)" ]; then
+          fail "The ${ENVIRONMENT} VERCEL_TOKEN (\`${NAME}\`) expired on ${EXPIRES_ON}."
+        fi
+        if [ "$DAYS_LEFT" -lt "$WARN_DAYS" ]; then
+          fail "The ${ENVIRONMENT} VERCEL_TOKEN (\`${NAME}\`) expires on ${EXPIRES_ON}, ${DAYS_LEFT} days from now (threshold: ${WARN_DAYS})."
+        fi
+
+        echo "\`${ENVIRONMENT}\`: token \`${NAME}\` is valid, expires ${EXPIRES_ON} (${DAYS_LEFT} days)." >> "$GITHUB_STEP_SUMMARY"

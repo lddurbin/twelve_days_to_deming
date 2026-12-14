@@ -66,6 +66,7 @@ Steps 5 and 6 are in that order deliberately: a deploy that fails verification n
   2. Check the fingerprints (`ssh-keygen -lf <file>`) against scans from at least two different networks, or against your own `~/.ssh/known_hosts` if it predates the rotation, or ask SiteGround support to confirm them. Don't just trust one scan: that would bring back the trust-on-first-use this pin removed.
   3. Replace the key lines in `deploy/known_hosts`, update the fingerprints in its header comment, and merge
 - **The deploy key isn't narrowed (#921).** `SSH_PRIVATE_KEY` is a passphrase-less key with full shell access to the SiteGround account. Restricting it to `rrsync` alone isn't possible as the job stands, because the backup step runs `cp`/`rm` and the cache flush runs `site-tools-client` over the same key. Narrowing would need a forced-command wrapper that allows exactly those three commands, and it's unconfirmed whether SiteGround honours `command=`/`restrict` options in `authorized_keys` or rewrites the file from Site Tools. The key was created on 2026-08-07: use that as the rotation reference, and rotate it if it's ever exposed
+- **Vercel tokens expire.** Each of the `preview`, `staging` and `production` environments holds its own `VERCEL_TOKEN`, created with a 90-day lifetime. An expired one doesn't fail as a token error: the deploy says `Project "..." was not found in the current scope` (#946). [`vercel-token-check.yml`](vercel-token-check.yml) checks all three every Monday, in the same slot as link-check and release-cadence. It fails the run, naming the environment, when a token is invalid or expires within 14 days. It's read-only: it calls Vercel's `/v2/user` and `/v5/user/tokens/current` and nothing else. It uses `deployment: false`, so it reads each environment's secret without adding a deployment to its history. Because `staging` and `production` only accept `main`, a manual run from another branch can check only `preview`. After rotating a token, run the workflow by hand (Actions → Vercel Token Check → Run workflow, on `main`) to confirm the new one
 - Key is only available during workflow execution
 - Key is automatically cleaned up after deployment
 - Your local `key` file is gitignored for security
@@ -101,6 +102,6 @@ checks, for GitHub's default of six hours. See #969.
 - **10–15 minutes** for other jobs that do real work (pa11y, link-check, the
   deploy and Vercel jobs, js-tests, structure-check).
 - **5 minutes** for jobs that finish in seconds (scorer-tests, staleness,
-  landed-fields, release-cadence, preview-cleanup).
+  landed-fields, release-cadence, preview-cleanup, vercel-token-check).
 
 A new job gets a timeout too: roughly 2–3× its slowest normal run.
