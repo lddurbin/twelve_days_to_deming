@@ -179,22 +179,8 @@ viewof activity_3i = persist(
 )
 ```
 
-<button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapse_3i" aria-expanded="false" aria-controls="collapse_3i">
-Reveal suggested answer for Activity 3–i
-</button>
-
-<div class="collapse" id="collapse_3i">
-
-**Rule 1**: Control limits will be valid and stable. The process is in statistical control—common-cause variation only.
-
-**Rule 2**: Control limits computed from moving ranges will be *wider* than for Rule 1, reflecting the increased variation caused by tampering. However, the process may still appear to be in control (just with wider limits) because the compensation keeps bouncing around the target.
-
-**Rule 3**: The zig-zag pattern means consecutive values alternate between high and low. Moving ranges will tend to be large, producing wide control limits. The data may show signals of special causes.
-
-**Rule 4**: In the short term, moving ranges will be small (low short-term variation), so control limits will be narrow. But the process drifts over time, so you'll see points going outside those narrow limits—a clear signal that the process is not in control.
-
 *(For discussion see [Appendix pages 18–20](../../appendix/03-day-3.qmd#sec-page18).)*
-</div>
+
 </div>
 
 []{#sec-page58}
