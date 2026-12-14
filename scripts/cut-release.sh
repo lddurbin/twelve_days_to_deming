@@ -205,9 +205,10 @@ git -C "$REPO_ROOT" add -A "$CHANGESETS_DIR"
 # open an editor to trim it. Extract just this version's section (skip the
 # leading blank line and the "## [<version>] - <date>" heading, which
 # `--title` already covers) into its own file so the printed command below
-# is correct as-is. `.git/` is never tracked, so this is a safe scratch
-# location that doesn't need cleaning up.
-RELEASE_NOTES_FILE="$REPO_ROOT/.git/RELEASE_NOTES_$VERSION.md"
+# is correct as-is. The git dir is never tracked, so this is a safe scratch
+# location that doesn't need cleaning up. Ask git for it rather than
+# assuming `$REPO_ROOT/.git/`: in a linked worktree `.git` is a file.
+RELEASE_NOTES_FILE="$(git -C "$REPO_ROOT" rev-parse --absolute-git-dir)/RELEASE_NOTES_$VERSION.md"
 tail -n +3 "$BODY_FILE" > "$RELEASE_NOTES_FILE"
 
 echo
