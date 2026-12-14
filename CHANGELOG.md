@@ -13,6 +13,9 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [0.5.0] - 2026-12-15
 
+### Course Content
+- Day 3's Activity 3–i had a "Reveal suggested answer" panel that was not in Neave's text; it is gone, and his pointer to the Appendix discussion is now shown directly. (#997)
+
 ### Accessibility
 - The First and Second Project title plates on Days 4, 5, 10 and 11 and the appendix are now real text instead of cropped images, so they can be read by screen readers, searched, and shown crisply at any size and in dark mode. (#971)
 
