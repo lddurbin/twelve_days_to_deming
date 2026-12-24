@@ -66,7 +66,7 @@ viewof activity_7e_1 = persist(
 
 **2.** Now write down a fairly wide temperature scale around that ideal value (for illustration, I'm using three steps of 5°C either side of 21°):
 
-Thus, e.g., &nbsp;&nbsp;&nbsp; 6°C &nbsp;&nbsp;&nbsp; 11°C &nbsp;&nbsp;&nbsp; 16°C &nbsp;&nbsp;&nbsp; 22°C &nbsp;&nbsp;&nbsp; 26°C &nbsp;&nbsp;&nbsp; 31°C &nbsp;&nbsp;&nbsp; 36°C
+Thus, e.g., &nbsp;&nbsp;&nbsp; 6°C &nbsp;&nbsp;&nbsp; 11°C &nbsp;&nbsp;&nbsp; 16°C &nbsp;&nbsp;&nbsp; 21°C &nbsp;&nbsp;&nbsp; 26°C &nbsp;&nbsp;&nbsp; 31°C &nbsp;&nbsp;&nbsp; 36°C
 
 ```{ojs}
 viewof activity_7e_2 = persist(
@@ -75,7 +75,7 @@ viewof activity_7e_2 = persist(
 )
 ```
 
-**3.** Presumably, whatever work you are doing, you will do it best at your "ideal" temperature. So let's represent that amount and quality of work done at the ideal temperature by 100% in whatever connections you deem relevant: accuracy, amount, creativity, concentration, quality in any appropriate sense. Now think of working at those other temperatures. If it is noticeably hotter or colder than your ideal temperature, your work is very likely to suffer. So, compared with the 100% at the ideal temperature, what would be the approximate percentages representing the amount and goodness of your work at those other six temperatures? Firstly, copy over your seven temperatures from step 2 and then write in your approximate percentages underneath them:
+**3.** Presumably, whatever work you are doing, you will do it best at your "ideal" temperature. So let's represent that amount and quality of work done at the ideal temperature by 100% in whatever connections you deem relevant: accuracy, amount, creativity, concentration, quality in any appropriate sense. Now think of working at those other temperatures. If it is noticeably hotter or colder than your ideal temperature, your work is very likely to suffer. So, compared with the 100% at the ideal temperature, what would be the approximate percentages representing the amount and goodness of your work at those other six temperatures? Firstly, copy over your seven temperatures from [page 20](05-thirteenth-obstacle.qmd#sec-page20) and then write in your approximate percentages underneath them:
 
 ```{ojs}
 viewof activity_7e_3 = persist(
@@ -86,7 +86,7 @@ viewof activity_7e_3 = persist(
 
 Here are my own answers:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 6°C &nbsp;&nbsp;&nbsp;&nbsp; 11°C &nbsp;&nbsp;&nbsp; 16°C &nbsp;&nbsp;&nbsp; 22°C &nbsp;&nbsp;&nbsp; 26°C &nbsp;&nbsp;&nbsp; 31°C &nbsp;&nbsp;&nbsp; 36°C
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 6°C &nbsp;&nbsp;&nbsp;&nbsp; 11°C &nbsp;&nbsp;&nbsp; 16°C &nbsp;&nbsp;&nbsp; 21°C &nbsp;&nbsp;&nbsp; 26°C &nbsp;&nbsp;&nbsp; 31°C &nbsp;&nbsp;&nbsp; 36°C
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [5 %]{.blue-text} &nbsp;&nbsp;&nbsp;&nbsp; [50 %]{.blue-text} &nbsp;&nbsp;&nbsp; [85 %]{.blue-text} &nbsp;&nbsp;&nbsp; [100%]{.blue-text} &nbsp;&nbsp;&nbsp;&nbsp; [90 %]{.blue-text} &nbsp;&nbsp;&nbsp; [55 %]{.blue-text} &nbsp;&nbsp;&nbsp; [15 %]{.blue-text}
 
 **4.** Now *subtract* your percentages from 100%, therefore obtaining the percentage *loss* in your work through having to suffer a temperature which is too high or too low:
