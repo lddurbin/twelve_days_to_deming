@@ -8,4 +8,4 @@
 - **Source reference** — `F.Day.3.13Jan20.pdf`, PDF page 13 (printed Day 3 page 9). All three confirmed on the page image: the bold statement is printed inside the shaded red commentary box.
 - **Why** — `AGENTS.md` requires exact transcription, and Neave's red box asks readers not to look ahead at his discussion. With the statement outside the panel, his conclusion was visible before the reader had answered. This entry records the reversion because the changes were themselves an unlogged departure; it introduces no new deviation.
 - **Decided in** — [#998](https://github.com/lddurbin/twelve_days_to_deming/issues/998), found while auditing the reveal panels for [#978](https://github.com/lddurbin/twelve_days_to_deming/issues/978). The missing "out" was found while checking the fix against the page image.
-- **Landed in** — TBD
+- **Landed in** — PR [#1009](https://github.com/lddurbin/twelve_days_to_deming/pull/1009).
