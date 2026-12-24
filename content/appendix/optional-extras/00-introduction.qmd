@@ -22,7 +22,7 @@ execute:
     2. Rules 1 and 2 of the Funnel *(**NB** See the Note below)*
     3. Rules 3 and 4 of the Funnel
     4. Control charts for the computer-generated data
-    5. [Discussion](01-part-a-funnel-charts.qmd#sec-optional-extras-page-15)
+    5. [Discussion](01-part-a-funnel-charts.qmd#sec-optional-extras-page-14)
 - [**Part B: A-few-at-a-time data**](02-part-b-subgrouped.qmd#sec-optional-extras-part-b)
     1. Introduction
     2. Calculations on a subgroup

@@ -64,7 +64,7 @@ Amen!"
 The case was proven!
 
 ::: {.callout-note appearance="minimal"}
-*[A brief extract from page 15 of the Optional Extras section may be useful here. It states that:*
+*[A brief extract from [page 15 of the Optional Extras section](../../appendix/optional-extras/01-part-a-funnel-charts.qmd#sec-optional-extras-page-15) may be useful here. It states that:*
 
 *"the control chart can serve very effectively as a **communication language** within and between departments in an organisation, between different levels of management, and even between organisations."*
 

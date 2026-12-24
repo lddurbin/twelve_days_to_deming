@@ -1046,6 +1046,11 @@ with a `decision` classification per row:
   source day; one needs authoring before the link can be added.
 - **`range`** — the mention spans multiple pages (`pages 19–34`); which
   page(s) to link to is an editorial call, not a mechanical one.
+- **`optional-extras-page`** — the page is one of the *Optional Extras*
+  booklet's, because the mention names the booklet ("page 15 of the Optional
+  Extras section") or sits in one of the booklet's own chapters. It resolves
+  against `{#sec-optional-extras-page-N}`, never the source day's or the
+  Appendix's `{#sec-pageN}`; `anchor_present` says whether that anchor exists.
 - **`external-work-candidate`** — the mention likely refers to a page in a
   *different* book (Neave's own *Out of the Crisis*-style citations,
   Wheeler, Shewhart, Walton, *DemDim*, BDA Booklets, *Statistics Tables*),
