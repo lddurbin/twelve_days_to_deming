@@ -11,7 +11,8 @@
 #   * An appendices `part:` given as a .qmd path (not a title string)
 #     resolves its heading via that file's own front matter and folds all
 #     appendix content into one flat "## Optional" section.
-#   * llms_txt_write() writes the built lines to disk.
+#   * llms_txt_write() writes the built lines to disk, leaves the file
+#     untouched when nothing changed, and rewrites it when something did.
 #   * An unrecognised chapters-entry shape errors instead of silently
 #     dropping content.
 
@@ -167,6 +168,33 @@ test_that("llms_txt_write writes llms.txt to the given path", {
   expect_true(file.exists("llms.txt"))
   written <- readLines("llms.txt")
   expect_identical(written[1], "# Test Course")
+})
+
+# An unconditional rewrite bumps the modification time, which sends
+# `quarto preview` into an endless re-render loop (#972). The time is
+# backdated so a rewrite shows up whatever the filesystem's resolution.
+test_that("llms_txt_write leaves an unchanged file's modification time alone", {
+  .setup_fixture_project()
+  .mk_qmd("back.qmd", pagetitle = "Back Page \u2013 Deming\u2019s")
+  llms_txt_write("llms.txt")
+  backdated <- as.POSIXct("2020-01-01", tz = "UTC")
+  Sys.setFileTime("llms.txt", backdated)
+
+  llms_txt_write("llms.txt")
+
+  expect_equal(as.numeric(file.mtime("llms.txt")), as.numeric(backdated))
+})
+
+test_that("llms_txt_write rewrites the file when a chapter's metadata changes", {
+  .setup_fixture_project()
+  llms_txt_write("llms.txt")
+  .mk_qmd("back.qmd", pagetitle = "Renamed Page")
+
+  llms_txt_write("llms.txt")
+
+  written <- readLines("llms.txt")
+  expect_true("- [Renamed Page](https://example.test/back.html)" %in% written)
+  expect_false(any(grepl("Back Page", written)))
 })
 
 # ---------------------------------------------------------------------------
