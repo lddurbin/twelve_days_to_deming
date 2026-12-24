@@ -2,4 +2,4 @@
 
 - **Section**: Course Content
 - **What**: Day 7's quotation from page 15 of the Optional Extras and Day 9's pointer to its page 55 on hypothesis tests are now links that open at the passage Neave means.
-- **PR**: #NNN
+- **PR**: #1006
