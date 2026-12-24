@@ -870,7 +870,7 @@ has what is known as a "Student *t*" distribution, tables of which can then be u
 
 I expect you will immediately appreciate (referring again to [page 50](04-part-d-crash-course.qmd#sec-optional-extras-page-50)) that a "99% confidence interval" can be obtained by replacing 1.96 by 2.58 throughout this discussion.
 
-## Hypothesis tests (also known as significance tests or tests of significance)
+## Hypothesis tests (also known as significance tests or tests of significance) {#sec-optional-extras-page-55}
 
 Finally, suppose we want to use the value of $\bar{X}$ to formally "test the hypothesis" that μ has some proposed value: for sake of argument, say μ = 37. "μ = 37" is then usually referred to as the *null* hypothesis and is denoted H₀. How can we formally test for the truth or otherwise of H₀?
 

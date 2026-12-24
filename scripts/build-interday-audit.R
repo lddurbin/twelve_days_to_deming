@@ -6,8 +6,8 @@
 #     page N" reference in content/, plus a 30-item fuzzy-mention sample.
 #   - workflow/bare-page-refs.csv — every same-day bare "page N" / "pages
 #     N-M" mention in content/ (no "Day N"/"Appendix" prefix), classified
-#     into a decision: link, anchor-needed, range, or
-#     external-work-candidate.
+#     into a decision: link, anchor-needed, range, optional-extras-page,
+#     or external-work-candidate.
 #
 # Policy for both audits and their columns is documented in
 # workflow/PATTERNS.md under "Inter-Day Cross-References".
@@ -28,6 +28,7 @@ suppressPackageStartupMessages({
 set.seed(199)
 
 repo_root <- fs::path_wd()
+source(fs::path(repo_root, "R", "functions", "page-ref-audit.R"))
 content_dir <- fs::path(repo_root, "content")
 out_csv <- fs::path(repo_root, "workflow", "inter-day-refs.csv")
 bare_page_csv <- fs::path(repo_root, "workflow", "bare-page-refs.csv")
@@ -113,6 +114,20 @@ anchors_by_day <- anchors |>
   summarise(
     target_file = paste(sort(unique(source_file)), collapse = " | "),
     n_candidates = n(),
+    .groups = "drop"
+  )
+
+# The Optional Extras booklet has its own page numbering, and so its own anchor
+# namespace (PATTERNS.md "Optional Extras anchor namespace").
+booklet_anchors <- extract_matches(
+  all_lines,
+  pattern = "\\{#sec-optional-extras-page-([0-9]+)[\\s}]",
+  group_names = "target_page_chr"
+) |>
+  transmute(target_page = as.integer(target_page_chr), source_file) |>
+  group_by(target_page) |>
+  summarise(
+    booklet_file = paste(sort(unique(source_file)), collapse = " | "),
     .groups = "drop"
   )
 
@@ -413,6 +428,7 @@ external_book_signatures <- c(
   "The World of W Edwards Deming", "Kilian.s", "BDA Booklet",
   "Deming A5 Booklet", "Punished by Rewards", "Wheeler.s", "Shewhart",
   "Walton.s", "Scherkenbach", "her book", "his book", "my book",
+  "his [0-9]{4} book", "Wheeler and Chambers",
   "her biography", "his biography", "\\*ST\\*", "\\*EST\\*",
   # Balaji Reddie's "Contributions" and "Four Preludes and a Coda" are
   # separately-paginated documents of their own — a nearby "page N" refers
@@ -449,21 +465,41 @@ bare_page <- bare_page |>
 # target_day is only meaningful for content/days/day-NN/ files. Appendix
 # page numbering is global across the appendix (see 3b), so an appendix
 # source file never gets a target_day here, matching kind = appendix-page.
+#
+# Two kinds of mention count in the Optional Extras booklet's pages instead,
+# and resolve against its anchors, never the source day's or the Appendix's
+# (#945): one that names the booklet, from any file, and any unqualified
+# mention within the booklet's own chapters.
 bare_page <- bare_page |>
   mutate(
+    names_booklet = names_optional_extras(
+      str_sub(text, 1L, .start - 1L), str_sub(text, .end + 1L)
+    ),
+    booklet_page = names_booklet |
+      str_detect(source_file, "^content/appendix/optional-extras/"),
     target_day = suppressWarnings(as.integer(
       str_match(source_file, "^content/days/day-([0-9]+)/")[, 2]
     )),
     day_dir = str_extract(source_file, "(content/days/day-[0-9]+|content/appendix)")
   ) |>
   left_join(anchors_by_day, by = c("day_dir" = "day_dir", "target_page" = "target_page")) |>
+  left_join(booklet_anchors, by = "target_page") |>
+  mutate(
+    target_day = if_else(booklet_page, NA_integer_, target_day),
+    target_file = if_else(booklet_page, booklet_file, target_file),
+    n_candidates = if_else(booklet_page, NA_integer_, n_candidates)
+  ) |>
   mutate(anchor_present = if_else(!is.na(target_file), "Y", "N"))
 
 bare_page <- bare_page |>
   mutate(
     kind = "bare-page",
+    # A mention that names the booklet is never another book's page, whatever
+    # title happens to be nearby.
+    external_candidate = external_candidate & !names_booklet,
     decision = case_when(
       external_candidate ~ "external-work-candidate",
+      booklet_page ~ "optional-extras-page",
       is_range ~ "range",
       anchor_present == "Y" ~ "link",
       .default = "anchor-needed"
@@ -623,11 +659,11 @@ print(out |>
 #
 # Kept separate from inter-day-refs.csv rather than appended to it: this is
 # a same-day triage list of a fundamentally different shape (every row
-# needs a decision = link/anchor-needed/range/external-work-candidate
-# judgement call, vs. inter-day-refs.csv's already-resolved concrete refs —
-# exact row count is printed below, not hardcoded here so this comment
-# can't go stale), and Phase 2's per-day content issues consume it as
-# their own work list.
+# needs a decision = link/anchor-needed/range/
+# optional-extras-page/external-work-candidate judgement call, vs.
+# inter-day-refs.csv's already-resolved concrete refs — exact row count is
+# printed below, not hardcoded here so this comment can't go stale), and
+# Phase 2's per-day content issues consume it as their own work list.
 
 bare_page_out <- bare_page |> arrange(source_file, source_line)
 

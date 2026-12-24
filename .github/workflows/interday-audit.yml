@@ -13,6 +13,7 @@ on:
       - 'content/**/*.qmd'
       - '*.qmd'
       - 'scripts/build-interday-audit.R'
+      - 'R/functions/page-ref-audit.R'
       - 'workflow/inter-day-refs.csv'
       - 'workflow/bare-page-refs.csv'
       - '.github/workflows/interday-audit.yml'
