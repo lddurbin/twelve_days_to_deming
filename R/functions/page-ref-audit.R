@@ -1,4 +1,5 @@
-# Helpers for scripts/build-interday-audit.R.
+# Helpers for scripts/build-interday-audit.R. Base R only: the r-tests job does
+# not install stringr.
 
 # Does a bare "page N" mention name the Optional Extras booklet itself?
 #
@@ -13,6 +14,6 @@ names_optional_extras <- function(before, after) {
     "(?:of|in|from)\\s+(?:the|these)\\s+\\*{0,2}Optional Extras\\b"
   )
   qualifier_before <- "\\bOptional Extras\\*{0,2}(?:\\s+section)?,?\\s+\\(?$"
-  stringr::str_detect(after, qualifier_after) |
-    stringr::str_detect(before, qualifier_before)
+  grepl(qualifier_after, after, perl = TRUE) |
+    grepl(qualifier_before, before, perl = TRUE)
 }
