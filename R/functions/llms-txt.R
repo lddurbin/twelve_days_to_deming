@@ -150,15 +150,25 @@ llms_txt_build <- function(quarto_yml = "_quarto.yml",
   lines
 }
 
-#' Build and write llms.txt.
+#' Build llms.txt and write it only if its contents would change.
+#'
+#' The skip matters: llms.txt is a `resources:` entry, and `quarto preview`
+#' treats a page as stale when any resource's modification time changes.
+#' Rewriting identical contents on every render made each page's render
+#' invalidate every other page, looping forever (#972).
 #'
 #' @param path Output path for the generated file.
 #' @inheritParams llms_txt_build
-#' @return Invisibly, the path written.
+#' @return Invisibly, `path`.
 llms_txt_write <- function(path = "llms.txt",
                            quarto_yml = "_quarto.yml",
                            quarto_en_yml = "_quarto-en.yml") {
   lines <- llms_txt_build(quarto_yml, quarto_en_yml)
-  writeLines(lines, path, useBytes = TRUE)
+  # Compared as bytes, so neither the locale's encoding nor a stray line
+  # ending can make differing contents look the same.
+  new <- charToRaw(paste0(lines, "\n", collapse = ""))
+  if (!file.exists(path) || !identical(readBin(path, "raw", file.size(path)), new)) {
+    writeBin(new, path)
+  }
   invisible(path)
 }
