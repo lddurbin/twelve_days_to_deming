@@ -102,12 +102,35 @@ cd twelve_days_to_deming
 # Restore R dependencies (uses renv for reproducible package management)
 Rscript -e 'renv::restore()'
 
-# Preview during development
-quarto preview
-
-# Or build the full book
-quarto render
+# Install the test and accessibility tooling (Node 24+)
+npm ci
 ```
+
+## Everyday commands
+
+Run from the repo root. `npm run help` prints this table in the terminal.
+
+| Command | What it does |
+| --- | --- |
+| `quarto preview` | Previews the book locally, reloading as you edit |
+| `quarto render` | Builds the full book into `_book/`. Never run two renders at once in the same checkout |
+| `npm test` | Runs the JavaScript tests once |
+| `npm run test:watch` | Runs the JavaScript tests again on every change |
+| `Rscript -e 'testthat::test_dir("tests/testthat")'` | Runs the R tests |
+| `python3 -m unittest discover -s tests -p 'test_*.py'` | Runs the Python tests for the transcription tooling |
+| `npm run lint:scripts` | Lints the shell scripts. Needs `shellcheck` |
+| `npm run a11y:serve` | Serves the built `_book/` on port 8765 for `npm run a11y`. Leave it running in a second terminal |
+| `npm run a11y` | Checks the accessibility of every page, against the running `npm run a11y:serve` |
+| `Rscript scripts/generate-pa11y-urls.R` | Regenerates the list of pages `npm run a11y` checks, after adding or removing a chapter |
+| `./scripts/check-structure.sh 3` | Checks Day 3's chapters against its manifest: inputs, figures, headings and approvals notes |
+| `./scripts/validate-transcription.sh 3` | Compares Day 3's text with the source PDF. Needs the PDFs, which aren't in git, and updates the record in `workflow/validation/results/` |
+| `./scripts/check-emphasis.py 3` | Lists italics and bold in Day 3's source PDF that the site lost. Needs the PDFs too, and updates the record in `workflow/validation/emphasis/` |
+| `./scripts/check-validation-staleness.sh` | Lists recorded transcription results that predate the current checking scripts |
+| `Rscript scripts/build-interday-audit.R` | Regenerates the audit of page references, `workflow/inter-day-refs.csv` and `workflow/bare-page-refs.csv` |
+| `./scripts/cut-release.sh <version> --dry-run` | Shows the changelog section a release would get, and changes nothing |
+| `./scripts/cut-release.sh <version>` | Writes that section into `CHANGELOG.md` and stages it. Committing, tagging and publishing stay manual |
+
+For pages outside the 12 days, such as the appendices, give the structure and transcription checks `--manifest <name>` instead of a day number, and the emphasis check just the name. Each script's opening comment has its full usage.
 
 ## 📚 Course Content
 

@@ -6,6 +6,8 @@ Guidance for coding agents working in this repository. It records commitments, r
 
 "12 Days to Deming" is an interactive web edition of Henry Neave's course on Dr. W. Edwards Deming's teachings, built as a Quarto book with an R backend. All 12 days are converted from Neave's source PDFs. CSS classes, R helpers, interactive-element templates, accessibility conventions and cross-reference rules are documented in `workflow/PATTERNS.md`.
 
+Commands for building, testing, checking and releasing are in the README's "Everyday commands" table, which `npm run help` prints. Add new ones there, not here.
+
 ## Content rules
 
 - **Exact transcription required**: content is a word-for-word copy of Neave's original PDF text. The user always verifies transcription accuracy.

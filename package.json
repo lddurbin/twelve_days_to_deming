@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "help": "node scripts/help.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "a11y": "pa11y-ci --config .pa11yci.json",
