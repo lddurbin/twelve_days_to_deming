@@ -10,8 +10,6 @@
 source(here::here("R/translation/glossary-corpus.R"))
 source(here::here("R/translation/glossary-match.R"))
 
-repo_root <- here::here()
-
 #' Build a minimal segments data.frame matching glossary_segments()'s schema.
 #' occurrence_type is derived via the real .occurrence_type() mapping (from
 #' glossary-corpus.R) so these mocks can never drift from the real kind ->
@@ -243,8 +241,8 @@ test_that("empty seed yields an empty, correctly-shaped result", {
 # ---------------------------------------------------------------------------
 
 test_that("match_terms on the real corpus covers every seed term with no NA frequency", {
-  segments <- glossary_segments(repo_root)
-  seed <- read.csv(file.path(repo_root, "glossary", "seed-terms.csv"), stringsAsFactors = FALSE)
+  segments <- shared_segments()
+  seed <- shared_seed()
 
   out <- match_terms(segments, seed)
 

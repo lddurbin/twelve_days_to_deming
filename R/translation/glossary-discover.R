@@ -190,13 +190,11 @@ source(file.path(.glossary_discover_dir, "glossary-corpus.R"))
   words <- regmatches(plain, g)[[1]]
   n <- length(words)
   if (n <= 1L) return(words)
-  out <- vector("list", n)
-  out[[1]] <- words[1]
-  for (i in 2:n) {
-    gap <- substr(plain, ends[i - 1L] + 1L, starts[i] - 1L)
-    out[[i]] <- if (grepl("^[\\s-]*$", gap, perl = TRUE)) words[i] else c(NA_character_, words[i])
-  }
-  unlist(out, use.names = FALSE)
+  gaps <- substring(plain, ends[-n] + 1L, starts[-1L] - 1L)
+  breaks <- which(!grepl("^[\\s-]*$", gaps, perl = TRUE))
+  # Each break is an NA slotted in after word `breaks[k]`.
+  out <- c(words, rep(NA_character_, length(breaks)))
+  out[order(c(seq_len(n), breaks + 0.5))]
 }
 
 #' All contiguous n-grams of a token vector, as space-joined strings. A
@@ -212,7 +210,7 @@ source(file.path(.glossary_discover_dir, "glossary-corpus.R"))
   vapply(idx, function(i) paste(tokens[i:(i + n - 1L)], collapse = " "), character(1))
 }
 
-.is_capitalised <- function(word) !is.na(word) && grepl("^[A-Z].", word, perl = TRUE)
+.is_capitalised <- function(word) !is.na(word) & grepl("^[A-Z].", word, perl = TRUE)
 
 #' Maximal capitalised-phrase runs of 4+ tokens: sequences starting and
 #' ending on a capitalised token, allowing single interior connector words
@@ -232,18 +230,19 @@ source(file.path(.glossary_discover_dir, "glossary-corpus.R"))
 #' a stripped digit/punctuation gap.
 .cap_phrases <- function(tokens, max_len = 6L) {
   n <- length(tokens)
+  is_cap <- .is_capitalised(tokens)
   out <- character(0)
   i <- 1L
   while (i <= n) {
-    if (.is_capitalised(tokens[i])) {
+    if (is_cap[i]) {
       j <- i
       last_cap <- i
       while (j < n) {
         nxt <- tokens[j + 1L]
-        if (.is_capitalised(nxt)) {
+        if (is_cap[j + 1L]) {
           j <- j + 1L
           last_cap <- j
-        } else if (!is.na(nxt) && tolower(nxt) %in% .CONNECTOR_WORDS && (j + 1L) < n && .is_capitalised(tokens[j + 2L])) {
+        } else if (!is.na(nxt) && tolower(nxt) %in% .CONNECTOR_WORDS && (j + 1L) < n && is_cap[j + 2L]) {
           j <- j + 1L
         } else {
           break
@@ -425,14 +424,11 @@ discover_candidates <- function(segments, seed, min_freq = 5L, exclusions = NULL
     # for containing a stopword would silently discard the entire reason
     # .cap_phrases() exists (its start/end tokens are already guaranteed
     # capitalised content words by construction, so it needs no extra guard).
-    ngram_cands <- c(.ngrams(toks, 2L), .ngrams(toks, 3L))
-    cap_cands <- .cap_phrases(toks)
-    keep <- vapply(
-      strsplit(ngram_cands, " ", fixed = TRUE),
-      function(w) all(!tolower(w) %in% .STOPWORDS) && all(nchar(w) >= 2L),
-      logical(1)
-    )
-    cands <- c(ngram_cands[keep], cap_cands)
+    # Blanking the guarded words to NA, which .ngrams() already refuses to
+    # span, applies the guard once per word rather than once per n-gram.
+    content <- toks
+    content[is.na(toks) | tolower(toks) %in% .STOPWORDS | nchar(toks) < 2L] <- NA_character_
+    cands <- c(.ngrams(content, 2L), .ngrams(content, 3L), .cap_phrases(toks))
     if (!length(cands)) next
     ctx <- substr(trimws(gsub("\\s+", " ", plain, perl = TRUE)), 1, 160)
     key_parts[[i]] <- tolower(cands)

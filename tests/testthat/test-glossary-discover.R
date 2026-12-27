@@ -12,8 +12,6 @@
 
 source(here::here("R/translation/glossary-discover.R"))
 
-repo_root <- here::here()
-
 #' Build a minimal segments data.frame matching glossary_segments()'s schema.
 .mk_segments <- function(text, kind = "prose", file = "test.qmd") {
   n <- length(text)
@@ -442,10 +440,8 @@ test_that("a name is never treated as containing its own possessive form", {
 })
 
 test_that("nested-duplicate suppression on the real corpus never drops an independently-recurring term", {
-  segments <- glossary_segments(repo_root)
-  seed <- read.csv(file.path(repo_root, "glossary", "seed-terms.csv"), stringsAsFactors = FALSE)
-
-  cand <- discover_candidates(segments, seed, min_freq = 10)
+  cand <- shared_candidates()
+  cand <- cand[cand$frequency >= 10, ]
 
   # "control chart" recurs far more often on its own than inside any longer
   # phrase containing it; suppression must never remove a term this common.
@@ -533,10 +529,7 @@ test_that(".cap_phrases breaks a capitalised run at a bridging NA instead of spa
 })
 
 test_that("known false-adjacency artifacts no longer appear when mining the real corpus", {
-  segments <- glossary_segments(repo_root)
-  seed <- read.csv(file.path(repo_root, "glossary", "seed-terms.csv"), stringsAsFactors = FALSE)
-
-  cand <- discover_candidates(segments, seed, min_freq = 5)
+  cand <- shared_candidates()
 
   artifacts <- c("point eliminate", "point institute", "disease short", "step step", "worker worker")
   expect_equal(sum(tolower(cand$term_en) %in% artifacts), 0L)
@@ -586,12 +579,9 @@ test_that("results are sorted by frequency desc, then term_en asc", {
 # ---------------------------------------------------------------------------
 
 test_that("discover_candidates on the real corpus never reproduces a seeded term/alias", {
-  segments <- glossary_segments(repo_root)
-  seed <- read.csv(file.path(repo_root, "glossary", "seed-terms.csv"), stringsAsFactors = FALSE)
+  cand <- shared_candidates()
 
-  cand <- discover_candidates(segments, seed, min_freq = 10)
-
-  excluded <- .seed_exclusion_set(seed)
+  excluded <- .seed_exclusion_set(shared_seed())
   expect_equal(sum(.norm_term(cand$term_en) %in% excluded), 0L)
   expect_true(all(cand$decision_needed))
   expect_true(all(is.na(cand$fr_rendering)))
