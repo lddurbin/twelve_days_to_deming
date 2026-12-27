@@ -11,8 +11,6 @@
 
 source(here::here("R/translation/glossary-assemble.R"))
 
-repo_root <- here::here()
-
 #' Build a minimal segments data.frame matching glossary_segments()'s schema.
 .mk_segments <- function(text, kind = "prose", file = "test.qmd") {
   n <- length(text)
@@ -219,8 +217,8 @@ test_that("empty seed and segments yield an empty, correctly-shaped result", {
 # ---------------------------------------------------------------------------
 
 test_that("build_draft_glossary on the real corpus covers every seed term and stays sorted", {
-  segments <- glossary_segments(repo_root)
-  seed <- read.csv(file.path(repo_root, "glossary", "seed-terms.csv"), stringsAsFactors = FALSE)
+  segments <- shared_segments()
+  seed <- shared_seed()
 
   out <- build_draft_glossary(segments, seed)
 

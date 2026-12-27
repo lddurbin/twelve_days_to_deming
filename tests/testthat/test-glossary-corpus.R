@@ -27,7 +27,7 @@ test_that("glossary_segments returns one row per extracted segment across all co
     sum(vapply(r_files,   function(f) length(extract_r_file(f, rel_path = f)$segments), integer(1))) +
     sum(vapply(js_files,  function(f) length(extract_js_file(f, rel_path = f)$segments), integer(1)))
 
-  frame <- glossary_segments(repo_root)
+  frame <- shared_segments()
 
   expect_identical(nrow(frame), as.integer(expected))
   # sane lower bound: the prose corpus alone is well into the thousands of segments
@@ -90,7 +90,7 @@ test_that("occurrence_type errors loudly on an unmapped kind", {
 # ---------------------------------------------------------------------------
 
 test_that("frame kind values are normalised and occurrence_type agrees with kind", {
-  frame <- glossary_segments(repo_root)
+  frame <- shared_segments()
   # no raw "yaml_value" leaks into the frame
   expect_false("yaml_value" %in% frame$kind)
   expect_true(all(frame$kind %in%
@@ -105,7 +105,7 @@ test_that("frame kind values are normalised and occurrence_type agrees with kind
 # ---------------------------------------------------------------------------
 
 test_that("glossary_segments is idempotent", {
-  a <- glossary_segments(repo_root)
+  a <- shared_segments()
   b <- glossary_segments(repo_root)
   expect_identical(a, b)
 })
