@@ -90,6 +90,28 @@ jobs:
             - Performance
             - Code quality
 
+            ## High-risk PRs
+            Treat the PR as high-risk if it has the `risk: high` label
+            (`gh pr view ${{ github.event.pull_request.number }} --json labels,files`)
+            or changes a path listed in `.github/labeler.yml`. Check the paths too: the
+            label may not be on yet when you run. For a high-risk PR, work through each
+            of these against the diff. A failure is a blocker:
+            - **Paths stay put.** No published path is moved, removed, redirected or put
+              behind a login. Look at the chapter lists in `_quarto*.yml`, the Vercel
+              routes in `deploy.yml` and `accessibility.yml`, and `deploy/`.
+            - **Everyone gets the same page.** Nothing varies what's served by user
+              agent, IP address or any other sign of who's asking, crawlers included. The
+              `noindex` header on hosts other than learndeming.org is deliberate, and so
+              is the firewall's per-IP rate limit.
+            - **A new gated route is additive and tested.** It has a new path, and the
+              same PR extends the pa11y and link-check coverage to it.
+            - **Credentials stay where they are.** No secret reaches a job, branch or log
+              that didn't have it, no job gains a permission it doesn't use, and no
+              `pull_request_target` workflow checks out or runs the PR's code.
+            If the PR edits the URL and content policy itself, judge it against the
+            policy as it stood before the PR, and say what the edit would newly allow.
+            If all of these hold, say in one line that you checked them.
+
             ## What to post
             Post only what the author needs to act on. Every point you post is one they
             read and answer.

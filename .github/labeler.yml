@@ -1,0 +1,37 @@
+# `risk: high`: the paths that make a PR high-risk (#955). label-risk.yml adds
+# the label, and claude-code-review.yml says what it means for the review. The
+# list is a floor: add the label by hand to anything else that warrants it.
+#
+# Each entry is an exact path or a folder ending in `/**`, the only two forms
+# tests/risk-paths.test.js reads. That test fails when an entry matches no
+# file, and when deploy.yml uses a script or deploy/ file that isn't listed.
+"risk: high":
+  - changed-files:
+      - any-glob-to-any-file:
+          # All of .github, not just workflows, so an edit to this list is
+          # itself high-risk. deploy.yml and accessibility.yml also hold the
+          # Vercel routes, where a redirect or a login would be added.
+          - .github/**
+          # Staging's login, the old domain's bridge page and SiteGround's
+          # pinned host key.
+          - deploy/**
+          # The chapter lists decide which paths are published, and
+          # _quarto.yml holds the Content Security Policy and the scripts
+          # that run on every page.
+          - _quarto.yml
+          - _quarto-en.yml
+          - _quarto-fr.yml
+          # The old domain's bridge and redirects, and the script that takes
+          # in the saved answers the bridge sends.
+          - scripts/build-old-origin-bridge.R
+          - R/functions/old-origin-bridge.R
+          - scripts/verify-old-origin.sh
+          - assets/scripts/origin-handoff.js
+          # Which address each page tells search engines is the real one.
+          - scripts/add-canonical-links.R
+          - R/functions/canonical-links.R
+          # The response headers, the check on what each deploy serves, and
+          # the firewall's rate limit.
+          - scripts/security-headers.sh
+          - scripts/verify-deployment.sh
+          - scripts/firewall-rate-limit.sh
