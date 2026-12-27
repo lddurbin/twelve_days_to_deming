@@ -88,6 +88,21 @@ For local development, you can still use:
 
 The GitHub Action replaces this functionality for automated deployments.
 
+## High-risk PRs
+
+[`label-risk.yml`](label-risk.yml) adds `risk: high` to any PR that touches a
+path in [`labeler.yml`](../labeler.yml): the workflows, the Vercel routes, the
+security headers, the old domain's bridge, and the chapter lists that decide
+which URLs exist (#955). The Claude review then checks the PR point by point
+against the URL and Content Policy in `AGENTS.md`.
+
+- It runs `main`'s copy of the rules, so a PR can't edit its way out of the
+  label. An edit to the list takes effect once it's merged.
+- The label stays on through later pushes. Take it off by hand if it no longer
+  fits, or add it by hand to a PR the list misses.
+- `tests/risk-paths.test.js` fails when `deploy.yml` starts using a script that
+  isn't listed, or when a listed path no longer exists.
+
 ## Job timeouts
 
 Every job in every workflow sets `timeout-minutes`. Without one, a hung
@@ -102,6 +117,7 @@ checks, for GitHub's default of six hours. See #969.
 - **10–15 minutes** for other jobs that do real work (pa11y, link-check, the
   deploy and Vercel jobs, js-tests, structure-check).
 - **5 minutes** for jobs that finish in seconds (scorer-tests, staleness,
-  landed-fields, release-cadence, preview-cleanup, vercel-token-check).
+  landed-fields, release-cadence, preview-cleanup, vercel-token-check,
+  label-risk).
 
 A new job gets a timeout too: roughly 2–3× its slowest normal run.

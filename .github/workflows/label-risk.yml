@@ -1,0 +1,28 @@
+name: Label risk
+
+# Adds `risk: high` to a PR that touches a path in .github/labeler.yml (#955).
+# The label is sticky: no `sync-labels`, so a later push never removes it.
+# Take it off by hand if a PR stops warranting it.
+#
+# `pull_request_target`, so this workflow and labeler.yml both come from main:
+# a PR can't loosen the rules and leave itself unlabeled. It also gives
+# Dependabot's and forks' PRs a token that can label. That trigger is only
+# safe because nothing here checks out or runs the PR's code. Keep it that way.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+    # Reads labeler.yml through the API, so it needs no checkout.
+    - name: Label by path
+      uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13  # v7.0.0
