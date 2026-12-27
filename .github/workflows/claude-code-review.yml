@@ -48,7 +48,8 @@ jobs:
             ## MANDATORY FIRST STEP
             Before doing ANYTHING else, run: `gh pr view ${{ github.event.pull_request.number }} --comments --json comments`
 
-            Check if there are any comments from claude[bot]. If so, this is a FOLLOW-UP REVIEW:
+            Check if there are any comments by the `claude` user (claude[bot]; `gh` shows its
+            login as plain `claude`). If so, this is a FOLLOW-UP REVIEW:
             - Your review MUST acknowledge which previous issues have been FIXED
             - DO NOT repeat recommendations that were already made and addressed
             - Focus ONLY on NEW changes since your last review
@@ -61,14 +62,44 @@ jobs:
             4. "### Still Outstanding" - only if previous issues remain unfixed
 
             ## Review Criteria
-            Review the pull request for:
-            - Code quality and best practices
-            - Potential bugs or issues
-            - Performance considerations
-            - Security concerns
-            - Accessibility (WCAG compliance)
+            Read CLAUDE.md first, and the sections of workflow/PATTERNS.md that cover what
+            the PR changes. The rules below are the only repository rules that make a
+            blocker. Apply them as those files write them:
+            - **Transcription** (CLAUDE.md, "Content rules"). The course text is a
+              word-for-word copy of Henry Neave's PDFs, so never suggest rewording,
+              modernising or correcting it. The PDFs aren't in this repository: you can't
+              check wording against them, so don't say whether it matches.
+            - **Deviations log** (CLAUDE.md, "Content rules"; docs/deviations/README.md).
+              A PR that knowingly departs from Neave's text in a material way, typo
+              corrections included, adds an entry under docs/deviations/. A PR that
+              restores his text doesn't need one.
+            - **Accessibility and cross-references** (workflow/PATTERNS.md, "Accessibility
+              Conventions", "Long-Descriptions for Charts and Diagrams" and "Inter-Day
+              Cross-References").
+            - **URL and content policy** (CLAUDE.md, "URL and Content Policy"). Published
+              paths don't move or go behind a login, and every anonymous visitor is
+              served the same page.
 
-            Use the repository's CLAUDE.md for guidance on style and conventions.
+            A bug that would break the build, the site or a reader's saved answers, or a
+            security hole, is also a blocker.
+
+            Then review the pull request for:
+            - Potential bugs and edge cases
+            - Security concerns
+            - Accessibility to WCAG 2.1 AA
+            - Performance
+            - Code quality
+
+            ## What to post
+            Post only what the author needs to act on. Every point you post is one they
+            read and answer.
+            - "### Blockers": must be fixed before merging.
+            - "### Important": should be fixed in this PR.
+            - "### Minor": at most three notes, or none.
+            Leave out any empty section. Don't summarise the PR, and don't list what looks good.
+            If there are no blockers and nothing important, say so in one line, followed
+            by any minor notes. A review of a clean PR fits on one screen. In a follow-up
+            review, the same limits apply under "New Issues Found" and "Still Outstanding".
 
             ## MANDATORY: How to post your review
             To avoid shell quoting issues with markdown, you MUST use the Write tool
