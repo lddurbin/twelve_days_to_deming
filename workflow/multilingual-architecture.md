@@ -1,6 +1,8 @@
 # Multilingual architecture decision
 
 > Status: **accepted** · Spike for issue [#320](https://github.com/lddurbin/twelve_days_to_deming/issues/320) · Scaffolding is tracked separately by [#321](https://github.com/lddurbin/twelve_days_to_deming/issues/321).
+>
+> Written for the French edition, which is parked. How pages are built and launched still holds for any language. The French translation method doesn't: see [Chinese edition](#chinese-edition), the current plan.
 
 ## Context
 
@@ -134,3 +136,88 @@ These refinements do not change the four-point Decision rationale above; they ti
 - **R helpers with embedded labels.** Once #324 starts, the cleanest pattern is for `R/functions/*.R` to accept a language argument or read from a per-locale table. Until #324 lands, FR chapters may need to override individual `labs(...)` calls in-line. That's tolerable for the scaffold step.
 - **Frozen-output reuse across languages.** Quarto keys frozen outputs by source path, so an FR `.qmd` carrying a chunk byte-identical to its EN sibling re-executes on the first FR render and is then cached separately. If build time becomes a problem, the right move is to push shared computation into `R/` helpers (preferred, and already half-done) so each `.qmd` is a thin call site; symlinking `_freeze` paths is theoretically possible but fragile and not worth attempting until measured.
 - **Deviations log.** Whether `docs/deviations/` gains a `lang:` field or whether we keep a separate `docs/deviations-fr/`. Recommend the former for searchability, but it's a #321 detail.
+
+## Chinese edition
+
+> Decided December 2026 · Epic [#1019](https://github.com/lddurbin/twelve_days_to_deming/issues/1019), recorded under [#1020](https://github.com/lddurbin/twelve_days_to_deming/issues/1020)
+
+The Chinese edition uses the build described above, with `zh` in place of `fr`. Where this section differs from the French sections, this one applies to Chinese.
+
+### Language and addresses
+
+- **Simplified Chinese**, set as `lang: zh`. Quarto turns that into `<html lang="zh-Hans">` and supplies its own Simplified Chinese interface text (tested on Quarto 1.11.9).
+- **Served under `/zh/`.** Once the edition launches, the URL policy in `AGENTS.md` applies and these addresses are permanent.
+- **Traditional Chinese, if it ever comes, gets its own address.** It won't replace or share `/zh/`.
+
+Quarto keeps the source folder in the address, so Chinese addresses aren't the English ones with `/zh` in front:
+
+| English source | Chinese source | Chinese address |
+|---|---|---|
+| `content/days/day-05/01-introduction.qmd` | `content-zh/days/day-05/01-introduction.qmd` | `/zh/content-zh/days/day-05/01-introduction.html` |
+| `welcome.qmd` | `welcome.zh.qmd` | `/zh/welcome.zh.html` |
+| `index.qmd` | `index.zh.qmd` | `/zh/index.zh.html`, with `/zh/` redirecting to it |
+
+The `s|^/|/fr/|` mapping given earlier in this document is therefore wrong. The language switcher, `hreflang` tags and links between editions must use the mapping in this table.
+
+We considered removing the repeated `content-zh`. That means either renaming pages after the build, along with every link, search entry and sitemap line that points to them, or building from a rearranged copy of the repo. A shorter address isn't worth that.
+
+### What is translated
+
+| Translated | Stays in English for now |
+|---|---|
+| The 12 days | Optional Extras: `optional-extras/` and `10-optional-extras.qmd` |
+| Daily appendix pages, `00-welcome.qmd` to `09-day-11.qmd` | The Balaji Reddie contributions |
+| `index`, `welcome`, `about-this-edition`, `what-this-course-covers` | `11-references-and-sources.qmd` |
+| `glossary.qmd` | `faq`, `concepts`, `share-your-experience` |
+| `accessibility` and `privacy`, because readers should be able to read what the site stores about them | `changes-from-source`, a log of differences from Neave's English text |
+
+A link from a Chinese page to an untranslated page goes to the English page and says it's in English ([#1028](https://github.com/lddurbin/twelve_days_to_deming/issues/1028)).
+
+### Method
+
+This replaces the method in #328–#336. That plan ran several translation engines on isolated passages, compared them, and translated the results back into English. Half the passages in the course are 24 words or fewer, too little context to translate well, and agreement between engines doesn't show that a translation is right.
+
+1. **Agree the terms and tone.** A native reader approves about 70 terms and a short style guide before any chapter is translated ([#1023](https://github.com/lddurbin/twelve_days_to_deming/issues/1023)).
+2. **Translate a whole chapter at a time**, using those terms. The existing extractor swaps the text and proves that no text, link or code was lost ([#1024](https://github.com/lddurbin/twelve_days_to_deming/issues/1024)).
+3. **Check meaning** against the English, in a fresh session that hasn't seen the translator's reasoning.
+4. **Check naturalness** from the Chinese alone, in another fresh session.
+5. **Send a sample to the native reader:** for each day, at most 20 passages the checks flagged and 10 chosen at random from the rest ([#1025](https://github.com/lddurbin/twelve_days_to_deming/issues/1025)).
+
+The random passages measure the checks. If the reader finds problems there, the checks are missing things, and the method is fixed before the next day is translated.
+
+Day 5 goes first and is read in full. The other days are translated only if that review says to continue ([#1030](https://github.com/lddurbin/twelve_days_to_deming/issues/1030)).
+
+**Quotations from published books**, including Deming's, are our own translations using the agreed terms. Published Chinese translations are in copyright: use them to settle terms, not to copy from.
+
+**The English is the source.** If translating turns up a mistake in the English, fix it there first, then translate. Translation choices go in the review records, not in `docs/deviations/`, which covers differences between the English site and Neave's PDFs.
+
+### Saved answers
+
+Chinese and English answers stay separate, as decided in #530. This isn't automatic: all 412 storage keys are written into the pages as their English path, such as `content/days/day-05/02-points-7-to-14.qmd#p7_owq`. Copied unchanged, both editions would read and overwrite the same answers. The translation tool must change `content/` to `content-zh/` in each key. Nothing else in the code cells changes, apart from translated text.
+
+### Launch
+
+All 12 days launch together, with a `DEPLOY_ZH` variable that works as `DEPLOY_FR` does above. It's off by default, and turning it off again is the rollback. The native reader needs a private way to see pages before then ([#1022](https://github.com/lddurbin/twelve_days_to_deming/issues/1022)).
+
+### What readers are told
+
+Every Chinese page carries a short notice, in Chinese, that covers these points:
+
+- The translation was made with AI, and a native Mandarin speaker reviewed part of it.
+- The English edition is the authority where the two differ, with a link to the same page in English.
+- How to report a problem with the translation.
+
+It must not say or suggest that Dr Neave read or approved the Chinese text. He authorised public release of the course in May 2026, having seen the English edition. The reviewer is named only if they agree to be.
+
+### What is reused from French
+
+| French work | Chinese edition |
+|---|---|
+| `prose-extract.R`, `code-string-extract.R`, `roundtrip.R` | Reused, and extended where [#1024](https://github.com/lddurbin/twelve_days_to_deming/issues/1024) needs it |
+| `glossary-match.R` | Reused to find which agreed terms appear in a chapter |
+| `glossary-corpus.R` | Reused to supply the text that `glossary-match.R` searches |
+| `glossary-discover.R`, `glossary-assemble.R`, `glossary-review.R`, `glossary-lock.R`, and the scripts that run them | Not used. They build and process the 613-row French list |
+| `glossary/*.csv` and `glossary/REVIEWING.md` | Not used. Chinese terms live in `glossary/zh/` |
+| `_quarto-fr.yml`, `fr-build-check.yml`, `DEPLOY_FR` | Copied as a pattern |
+
+The French files stay where they are. French could be revived with either method, but would need its own native reader.
