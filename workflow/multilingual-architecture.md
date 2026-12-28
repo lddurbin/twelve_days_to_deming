@@ -41,7 +41,7 @@ CI runs `quarto render` then `quarto render --profile fr`, producing the merged 
 
 **Pros**
 - Sticks to a documented Quarto feature; no custom build orchestration beyond a second `render` line.
-- Mirrored paths make the EN↔FR mapping trivial for the extract/reinject pipeline (#323), the segment-alignment tooling (#331), the switcher (#322), and pa11y parity (#334) — given any EN URL, the FR URL is `s|^/|/fr/|`.
+- Mirrored paths make the EN↔FR mapping trivial for the extract/reinject pipeline (#323), the segment-alignment tooling (#331), the switcher (#322), and pa11y parity (#334) — given any EN URL, the FR URL is `s|^/|/fr/|` *(wrong: see the address table under [Chinese edition](#language-and-addresses))*.
 - Frozen R outputs naturally split because each `.qmd` is a distinct file at a distinct path; FR sources get their own `_freeze/content-fr/...` entries with no extra cache keying needed. The first FR-enabled CI run executes every FR chunk (no shared cache with EN, even for byte-identical chunks — Quarto keys per source path); subsequent runs reuse FR frozen outputs the same way EN already does.
 - Cross-reference IDs (`@sec-…`, etc.) can be kept identical in EN and FR sources, so the inter-day reference graph survives translation without rewriting `inter-day-refs.csv`.
 - Branch model unchanged; PRs touch EN and FR side by side, making cross-edition reviews and the deviations log straightforward.
@@ -93,7 +93,7 @@ The decisive factors are:
 
 **This decision specifies:**
 
-- **Where FR sources live:** in a `content-fr/` tree that mirrors `content/` symmetrically, plus `.fr.qmd` siblings for top-level chapters at the project root (e.g. `welcome.fr.qmd` next to `welcome.qmd`, `index.fr.qmd` next to `index.qmd`, and analogously for `about-this-edition`, `accessibility`, and `changes-from-source`). The mirrored `content-fr/` name gives the translation pipeline (#323, #331) a trivial `s|^content/|content-fr/|` path mapping and the switcher (#322) URL isomorphism for free (`s|^/|/fr/|`). The `.fr.qmd`-siblings convention for top-level chapters keeps the existing `content/` tree and every existing chapter-list reference in `_quarto.yml` untouched, avoids redirect bookkeeping for already-published EN URLs, and leaves the project root browsable as a single index of "what's at the top" for both editions.
+- **Where FR sources live:** in a `content-fr/` tree that mirrors `content/` symmetrically, plus `.fr.qmd` siblings for top-level chapters at the project root (e.g. `welcome.fr.qmd` next to `welcome.qmd`, `index.fr.qmd` next to `index.qmd`, and analogously for `about-this-edition`, `accessibility`, and `changes-from-source`). The mirrored `content-fr/` name gives the translation pipeline (#323, #331) a trivial `s|^content/|content-fr/|` path mapping and the switcher (#322) URL isomorphism for free (`s|^/|/fr/|`) *(wrong: see the address table under [Chinese edition](#language-and-addresses))*. The `.fr.qmd`-siblings convention for top-level chapters keeps the existing `content/` tree and every existing chapter-list reference in `_quarto.yml` untouched, avoids redirect bookkeeping for already-published EN URLs, and leaves the project root browsable as a single index of "what's at the top" for both editions.
 - **How the build targets them:** two profile files, `_quarto-en.yml` and `_quarto-fr.yml`, each carrying a complete `book.chapters` list and a `lang:` value. The base `_quarto.yml` carries only the shared config (theme, CSP header-includes, format settings, filters, page-footer) and declares `profile: { default: en }`, so `quarto render` (no flag) continues to behave exactly as the EN-only build did before #401. The FR build is `quarto render --profile fr` and lands in `output-dir: _book/fr`.
 - **What ships:** one `_book/` tree containing `_book/index.html` (EN root) and `_book/fr/index.html` (FR root, a Quarto-generated redirect to `_book/fr/index.fr.html`). The existing rsync ships both. The deploy smoke test grows a parallel set of assertions for `_book/fr/content-fr/...` (the FR content tree).
 
@@ -145,7 +145,7 @@ The Chinese edition uses the build described above, with `zh` in place of `fr`. 
 
 ### Language and addresses
 
-- **Simplified Chinese**, set as `lang: zh`. Quarto turns that into `<html lang="zh-Hans">` and supplies its own Simplified Chinese interface text (tested on Quarto 1.11.9).
+- **Simplified Chinese**, set as `lang: zh`. Quarto turns that into `<html lang="zh-Hans">` and supplies its own Simplified Chinese interface text (tested on Quarto 1.11.9; production builds with 1.10.18, so [#1022](https://github.com/lddurbin/twelve_days_to_deming/issues/1022) confirms it there).
 - **Served under `/zh/`.** Once the edition launches, the URL policy in `AGENTS.md` applies and these addresses are permanent.
 - **Traditional Chinese, if it ever comes, gets its own address.** It won't replace or share `/zh/`.
 
