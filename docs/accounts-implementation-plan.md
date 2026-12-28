@@ -1,6 +1,6 @@
 # Accounts and saved notes — implementation plan
 
-_Last updated: 2026-08-24_
+_Last updated: 2026-12-28_
 
 Implementation plan for the accounts feature, following the closed groundwork epic
 ([#529](https://github.com/lddurbin/twelve_days_to_deming/issues/529)). It converts three
@@ -212,3 +212,113 @@ full CI wait.
 3. **Dormancy deletion (data-model §6)** needs a scheduled execution context, which the cutover
    provides for the first time. Whether it ships in the first release or immediately after is a
    sizing call, not a policy one — the 2-year commitment stands either way.
+
+## 8. Vendor check: Supabase (#688)
+
+Checked 2026-12-28 against Supabase's published docs, pricing, data processing agreement (DPA)
+and the open-source Auth server. No project was created, so nothing here has been observed on a
+live one.
+
+**Result: go ahead with Supabase**, in `ap-southeast-2`, on the Pro plan before any real reader
+signs in. No check fails outright. Two of them pass only if later issues do specific things,
+listed at the end.
+
+| Check | Result |
+|---|---|
+| AU region (data model §2) | Pass for the database, Auth and backups. Logs may be processed elsewhere |
+| Real deletion (§5) | Pass, if the Auth audit log is kept out of the database |
+| No third-party cookies (cookie note §3) | Pass, if the sign-in email links to this site and not to Supabase |
+| Free-tier pausing | Rules out the Free plan for production |
+
+### Region
+
+- Sydney (`ap-southeast-2`) is on the [list of specific regions][sb-regions]. Pick it by name: the
+  general "APAC" option deploys to Singapore.
+- The region [cannot be changed][sb-regions] once the project exists. Moving means migrating to a
+  new project.
+- The database and the Auth service both [run in the project's region][sb-gdpr], and the
+  [DPA][sb-dpa] (§6) commits to keeping database backups there too.
+- **The exception is logs.** The same DPA clause lets Supabase process system logs and telemetry in
+  other locations. Auth writes the reader's email address into its log on each audited event, such
+  as a sign-in ([source][sb-audit-src]). Workbook answers are not part of those events. So data
+  model §2's aim of avoiding the cross-border question entirely is met for stored accounts and
+  answers, but not for email addresses in logs.
+
+### Deletion
+
+- `auth.admin.deleteUser()` [removes the row][sb-users] from `auth.users` by default, along with
+  Supabase's own session records. Soft deletion is a separate option (`shouldSoftDelete`), and it is
+  irreversible, so it cannot provide §5's 14-day restore window.
+- A `DELETE` on our own tables is an ordinary Postgres delete. Give each table a foreign key to
+  `auth.users` with `on delete cascade`, so that deleting the user clears them too.
+- An access token issued before the deletion [stays valid until it expires][sb-users], which is one
+  more reason for the minutes-long expiry in #695.
+- **The audit log outlives the user.** Deleting a user writes an audit entry containing their email
+  address ([source][sb-delete-src]). If [database storage of audit logs][sb-audit] is on, that entry
+  sits in `auth.audit_log_entries` with no expiry that we found. With it off, the entry exists only
+  in the external logs, which Pro [keeps for 7 days][sb-pricing].
+- **Backups.** Pro keeps [7 days of daily backups][sb-backups], and point-in-time recovery, a paid
+  add-on, keeps at most 28 days on the listed tiers. Either fits §5's "within 30 days". On Pro
+  without the add-on, data is out of the restorable backups about 7 days after hard deletion, or
+  about 21 days after the reader's request if #703 keeps the 14-day window. Two things would break
+  that: keeping our own database dumps for longer, and restoring a backup without re-running the
+  deletions made since it was taken.
+
+### Cookies
+
+The architecture in §4 makes this moot for `/api/*` calls: they go from our function to Supabase, so
+nothing Supabase sets reaches the reader's browser.
+
+**The sign-in email is the gap.** Supabase's default template links to
+[`<project-ref>.supabase.co/auth/v1/verify`][sb-templates], which would send the reader's browser to
+Supabase directly. That matters because Supabase sits behind Cloudflare: `api.supabase.com` set a
+`__cf_bm` cookie when requested on 2026-12-28. Project hosts were not tested, and don't need to be
+if the browser never visits one. The fix is supported: build the link from `{{ .TokenHash }}` so it
+points at `/api/session/callback`, and verify the token from there.
+
+`@supabase/ssr` should also stay out of the session layer. It stores the access and refresh tokens
+in [its own cookies][sb-ssr], which contradicts the opaque identifier in cookie note §1.
+
+### Pausing and cost
+
+- Free projects are [paused after about a week][sb-pausing] of low database activity. A warning email
+  goes out first, and a paused project has to be resumed by hand from the dashboard, within a year.
+- While paused, sign-in and sync would both stop working. The book itself, and notes saved on the
+  device, would not be affected.
+- This site's sign-in traffic could easily be low enough to trigger it. A scheduled keep-alive query
+  is not a good answer, because Free also has [no automatic backups][sb-pricing].
+- **Pro is needed before the first real reader, not before #689.** It costs [US$25 a month][sb-pricing]
+  including one project, and paid projects are never paused. Extra projects start at US$10 a month.
+- Staging can stay on Free, but [not in the same organisation][sb-billing] as a Pro project. The
+  allowance is two active Free projects per person, across all their organisations.
+
+### What later issues need to do
+
+- **#689** — Choose Sydney by name. Turn off database storage of Auth audit logs. Use the current
+  keys: Supabase is [deprecating `anon` and `service_role`][sb-keys] in early 2027 in favour of
+  publishable and secret keys, so the variable names in that issue are out of date.
+- **#690** — Build the sign-in link from `{{ .TokenHash }}`, never `{{ .ConfirmationURL }}`.
+- **#691** — Cascade every table from `auth.users`.
+- **#695** — Rework the signing plan. It assumes the `SUPABASE_JWT_SECRET` shared secret, which
+  Supabase [no longer recommends][sb-signing]. The replacement keys cannot be read back out of
+  Supabase, so minting our own tokens means generating a key ourselves and importing it.
+- **#703** — Keep the 30-day backup promise, or tighten it to match Pro's 7 days. Write down that
+  restoring a backup means re-running later deletions.
+- **#705** — Say that email addresses can appear in Supabase's logs, which may be processed outside
+  Australia, alongside the statement that accounts and answers are stored in Sydney.
+
+[sb-regions]: https://supabase.com/docs/guides/platform/regions
+[sb-gdpr]: https://supabase.com/docs/guides/security/gdpr
+[sb-dpa]: https://supabase.com/legal/dpa
+[sb-audit]: https://supabase.com/docs/guides/auth/audit-logs
+[sb-audit-src]: https://github.com/supabase/auth/blob/master/internal/models/audit_log_entry.go
+[sb-delete-src]: https://github.com/supabase/auth/blob/master/internal/api/admin.go
+[sb-users]: https://supabase.com/docs/guides/auth/managing-user-data
+[sb-backups]: https://supabase.com/docs/guides/platform/backups
+[sb-pricing]: https://supabase.com/pricing
+[sb-templates]: https://supabase.com/docs/guides/auth/auth-email-templates
+[sb-ssr]: https://supabase.com/docs/guides/auth/server-side/advanced-guide
+[sb-pausing]: https://supabase.com/docs/guides/platform/free-project-pausing
+[sb-billing]: https://supabase.com/docs/guides/platform/billing-on-supabase
+[sb-keys]: https://supabase.com/docs/guides/getting-started/api-keys
+[sb-signing]: https://supabase.com/docs/guides/auth/signing-keys
