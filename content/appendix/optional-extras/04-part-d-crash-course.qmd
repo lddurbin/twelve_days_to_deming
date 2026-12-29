@@ -14,7 +14,7 @@ We're starting off on quite familiar ground, particularly if you have read Part 
 
 From the practical viewpoint, one could simply express the prime purpose of Statistics as being "data analysis". So let's suppose we have available for analysis a random sample of data (in the sense described on [page 17](02-part-b-subgrouped.qmd#sec-optional-extras-part-b)) taken from some "population" of values. Alternatively, our data might consist of the results from repeated trials of some experiment, operation or procedure, etc. What can the data tell us about that population or other source from which they've been drawn? To get some idea about that, the first thing you might well do is to construct a histogram of those data, as you have seen and done on Day 3. You will see many more histograms in this crash-course.
 
-Secondly, the term "sample statistics" simply refers to any quantities that can be computed from the data. We have already discussed some sample statistics in the ["Calculations on a subgroup" section in Part B (beginning on page 17)](02-part-b-subgrouped.qmd#sec-optional-extras-page-18) although I didn't use that term there. So again I need say very little here. However, at the time I did give you the option of skipping that section. If you accepted that option then I'm afraid I must now ask you to go back to it, for quite a lot that I would otherwise have had to include here is all there. You won't have to read the whole section, but you will need to read the first two pages: you can stop once you've read the paragraph in the middle of [page 19](02-part-b-subgrouped.qmd#sec-optional-extras-page-19) which introduces the "variance".
+Secondly, the term "sample statistics" simply refers to any quantities that can be computed from the data. We have already discussed some sample statistics in the ["Calculations on a subgroup" section in Part B (beginning on page 17)](02-part-b-subgrouped.qmd#sec-optional-extras-subgroup-calculations) although I didn't use that term there. So again I need say very little here. However, at the time I did give you the option of skipping that section. If you accepted that option then I'm afraid I must now ask you to go back to it, for quite a lot that I would otherwise have had to include here is all there. You won't have to read the whole section, but you will need to read the first two pages: you can stop once you've read the paragraph in the middle of [page 19](02-part-b-subgrouped.qmd#sec-optional-extras-page-19) which introduces the "variance".
 
 ## Probability
 
@@ -55,7 +55,7 @@ In other words, each of these four possibilities occurs a quarter of the time in
 
 Note that these three probabilities add up to 1, as of course is bound to be true in any situation when adding up the probabilities of all possible mutually exclusive outcomes. So, in terms of such a picture of probabilities (whether the situation being described is simple like this one or far more complex), the *total area* contained in any such picture must be 1.
 
-[]{#sec-optional-extras-page-39}Now suppose we toss the two coins several times, keeping track of how often we get no Heads, one Head, and two Heads. Here are some typical results. After tossing the coins ten times, we might have:
+Now suppose we toss the two coins several times, keeping track of how often we get no Heads, one Head, and two Heads. Here are some typical results. After tossing the coins ten times, we might have:
 
 |           |         |
 |-----------|---------|
@@ -79,7 +79,7 @@ And after 1,000 tosses, the results might be:
 | 1 Head:   | 502 times   |
 | 2 Heads:  | 242 times   |
 
-Here are the histograms corresponding to those three sets of data (with vertical scales adjusted so that the pictures are comparable with each other):
+[]{#sec-optional-extras-page-39}Here are the histograms corresponding to those three sets of data (with vertical scales adjusted so that the pictures are comparable with each other):
 
 ![Count histograms for 10, 100 and 1,000 tosses of two coins](/assets/images/optional-extras/part-d-p39-counts.png){.lightbox}
 
@@ -500,7 +500,7 @@ conf_interval_plot(0.95, z = 1.96)
 conf_interval_plot(0.99, z = 2.58)
 ```
 
-Incidentally, if I were to show you a similar diagram with 99.8% in the middle region and thus 0.1% in each of the two red tails then this would correspond to replacing the 1.96 or 2.58 with 3.09—which explains the remark made about "3.09σ" in the middle of [page 2 in these Optional Extras](00-introduction.qmd#sec-optional-extras-introduction).
+Incidentally, if I were to show you a similar diagram with 99.8% in the middle region and thus 0.1% in each of the two red tails then this would correspond to replacing the 1.96 or 2.58 with 3.09—which explains the remark made about "3.09σ" in the middle of [page 2 in these Optional Extras](00-introduction.qmd#sec-optional-extras-page-2).
 
 ## The Central Limit Theorem {#sec-optional-extras-page-51}
 
