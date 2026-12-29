@@ -130,7 +130,7 @@ and
 
 $$\sigma^2 = \text{the sum of all values of } \{(x - \mu)^2 \text{ multiplied by the probability that } X = x\} .$$
 
-As you might suspect, there exists some mathematical shorthand for such expressions. Typically it's
+[]{#sec-optional-extras-page-76}As you might suspect, there exists some mathematical shorthand for such expressions. Typically it's
 
 $$\mu = \sum x \cdot \mathrm{Prob}(X = x) \qquad \text{and} \qquad \sigma^2 = \sum (x - \mu)^2 \cdot \mathrm{Prob}(X = x) .$$
 
@@ -411,7 +411,7 @@ The "shorthand" for this big fraction that I've shown on the right-hand side is 
 
 $$\frac{n \times (n-1) \times \ldots \times (n-r+2) \times (n-r+1)}{r \times (r-1) \times \ldots \times \;\; 2 \;\; \times \;\; 1}.$$
 
-[]{#sec-optional-extras-page-87}Some particular values of this expression are easy to check. For example, if $r = 1$ then we get just the single term $n$ at the top and the single term 1 at the bottom, with the answer $n$. That's obviously correct since the one S can be anywhere in the available $n$ places, thus corresponding to $n$ sequences altogether. A further easy check is with $r = n$, in which case the top and the bottom of this fraction are identical, thus giving the answer 1. That's also obviously true, since there's only one sequence consisting entirely of S's. There is just one exceptional case where the big fraction entirely disappears! That's when $r = 0$. But that corresponds to when there are no S's at all in the sequence, i.e. we have all F's. There is obviously only one such sequence, and so the binomial coefficient is *defined* as being equal to 1 when $r = 0$.
+Some particular values of this expression are easy to check. For example, if $r = 1$ then we get just the single term $n$ at the top and the single term 1 at the bottom, with the answer $n$. That's obviously correct since the one S can be anywhere in the available $n$ places, thus corresponding to $n$ sequences altogether. A further easy check is with $r = n$, in which case the top and the bottom of this fraction are identical, thus giving the answer 1. That's also obviously true, since there's only one sequence consisting entirely of S's. There is just one exceptional case where the big fraction entirely disappears! That's when $r = 0$. But that corresponds to when there are no S's at all in the sequence, i.e. we have all F's. There is obviously only one such sequence, and so the binomial coefficient is *defined* as being equal to 1 when $r = 0$.
 
 So now, moving on to the induction process, let's *assume* that the above binomial coefficient *is* the correct number of sequences of length $n$ which contain $r$ S's (for all possible values of $r$) and see what happens with sequences of length $n+1$. The extra place at the right-hand end of the sequence can, of course, be filled with either an S or an F. Let's suppose first that it's an S. Then, in order for there to be $r$ S's in the sequence of length $n+1$, there must be $r-1$ S's in the first $n$ places. The number of such sequences is
 
@@ -425,7 +425,7 @@ So now we hope that adding together these two binomial coefficients will give us
 
 $$\frac{n \times (n-1) \times (n-2) \times \ldots \times (n-r+2)}{(r-1) \times (r-2) \times \ldots \times 2 \times 1} \;+\; \frac{n \times (n-1) \times \ldots \times (n-r+2) \times (n-r+1)}{r \times (r-1) \times \ldots \times \;\; 2 \;\; \times \;\; 1}$$
 
-$$= \; \frac{n \times (n-1) \times (n-2) \times \ldots \times (n-r+2)}{r \times (r-1) \times (r-2) \times \ldots \times 2 \times 1}\{r + (n-r+1)\}$$
+[]{#sec-optional-extras-page-87}$$= \; \frac{n \times (n-1) \times (n-2) \times \ldots \times (n-r+2)}{r \times (r-1) \times (r-2) \times \ldots \times 2 \times 1}\{r + (n-r+1)\}$$
 
 $$= \; \frac{n \times (n-1) \times (n-2) \times \ldots \times (n-r+2)}{r \times (r-1) \times (r-2) \times \ldots \times 2 \times 1}(n+1) \; = \; \binom{n+1}{r}.$$
 
@@ -435,7 +435,7 @@ Therefore, combining both the initial easy part of the above work and now the se
 
 $$\mathrm{Prob}(X = x) \; = \; \binom{n}{x} p^x q^{n-x} \quad \text{for } x = 0, 1, 2, \ldots, n.$$
 
-[]{#sec-optional-extras-page-76}Hooray! Now, that's all very well, but that will still involve a pretty unpleasant amount of arithmetic to actually get numerical values for all those probabilities! Also, the prospect of computing the mean and variance of the distribution using the formulae
+Hooray! Now, that's all very well, but that will still involve a pretty unpleasant amount of arithmetic to actually get numerical values for all those probabilities! Also, the prospect of computing the mean and variance of the distribution using the formulae
 
 $$\mu = \sum x \cdot \mathrm{Prob}(X = x) \quad \text{and} \quad \sigma^2 = \sum (x - \mu)^2 \cdot \mathrm{Prob}(X = x)$$
 

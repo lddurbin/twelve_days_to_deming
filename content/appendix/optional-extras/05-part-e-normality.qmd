@@ -66,8 +66,6 @@ The conventional statistician has sometimes produced some claims about control c
 
 If you decided to work through the crash-course (Part D) then it may be quite a while since you read Part C. I shall therefore start by reproducing the [final section of Part C from page 35](03-part-c-ne-er-twain.qmd#sec-optional-extras-page-35) since here I shall then continue directly on from that point.
 
-[]{#sec-optional-extras-page-63}
-
 ### … and what can be done about it
 
 Substantially, the conventional statistician's case for requiring normality to make control charts and their control limits "valid" exists on two main fronts. Such a statistician believes that normality is needed:
@@ -93,7 +91,7 @@ I thought it would first be interesting to go along with the conventional statis
 
 Having learned something about that, there was an obvious way to examine the claim that our data *have* to come from a normal distribution in order for the control limits to be "valid". That was to modify the program so as to generate data from some other probability distributions (chosen to be clearly very different from normal distributions) and examine how good the estimator *MR̄* ÷ 1.128 turned out to be as an estimator of σ with them. Now presumably, if there were any virtue in the notion that normality is *necessary* for the standard method of constructing control charts for one-at-a-time data to be "valid" (or, at least, *useful*), the performance of this estimate should be "good" under normality while it should be "bad" otherwise. Was it? Both the full details and the results of this simulation study are contained in [Section 3 (pages 65–67)](05-part-e-normality.qmd#sec-optional-extras-page-65).
 
-Now let's move on to the second computer simulation. This was to examine the claim made by some Mathematical Statisticians that, if the data to be plotted on a control chart come from a normal distribution, they can provide probability interpretations of what the control chart does—just as they can in the case of other statistical techniques with which they are much more familiar. There is one particular probability interpretation that is often seen. It is the claim that, if we have an exactly stable process with the data coming from a normal distribution, the use of Shewhart's "3σ" control limits on an *X̄*-chart results in there being just a 0.0027 probability that a value of *X̄* falls outside the control limits.
+Now let's move on to the second computer simulation. This was to examine the claim made by some Mathematical Statisticians that, if the data to be plotted on a control chart come from a normal distribution, they can provide probability interpretations of what the control chart does—just as they can in the case of []{#sec-optional-extras-page-63}other statistical techniques with which they are much more familiar. There is one particular probability interpretation that is often seen. It is the claim that, if we have an exactly stable process with the data coming from a normal distribution, the use of Shewhart's "3σ" control limits on an *X̄*-chart results in there being just a 0.0027 probability that a value of *X̄* falls outside the control limits.
 
 Here are a couple of examples of such a claim that I found on the internet. I cannot recall exactly where—again, it was a long while ago—and, in any case, I would not want to encourage you to chase up such sources! Firstly, this is a copy of part of some course material supposedly telling us "where do typical control chart signals come from":
 
