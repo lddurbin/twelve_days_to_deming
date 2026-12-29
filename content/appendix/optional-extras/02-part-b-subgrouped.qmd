@@ -144,31 +144,29 @@ To put a little flesh on the bones, it would be a good idea for you to compute t
 
 []{#sec-optional-extras-page-24}Now, returning to the [chart on page 22](02-part-b-subgrouped.qmd#sec-optional-extras-page-22), you will see the note at the top pointing out that the new control limits were computed after the 15 October subgroup had been recorded. To save you from having to try to decipher the writing above the chart, here are the data that were used for the computation:
 
-| <sup>10</sup>/1 | 2     | 3     | 6     | 7     | 8     | 9     | 10    | 13    | 14    | 15    |
-|:---------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| 15.90           | 15.90 | 15.88 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 |
-| 15.90           | 15.91 | 15.90 | 15.91 | 15.89 | 15.91 | 15.91 | 15.90 | 15.90 | 15.90 | 15.90 |
-| 15.90           | 15.90 | 15.90 | 15.90 | 15.91 | 15.91 | 15.90 | 15.91 | 15.91 | 15.90 | 15.90 |
-| 15.91           | 15.90 | 15.89 | 15.91 | 15.91 | 15.89 | 15.90 | 15.91 | 15.90 | 15.90 | 15.90 |
-| 15.91           | 15.90 | 15.91 | 15.91 | 15.89 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 |
-| *X̄*            |       |       |       |       |       |       |       |       |       |       |
-| *R*             |       |       |       |       |       |       |       |       |       |       |
+|      | <sup>10</sup>/1 | 2     | 3     | 6     | 7     | 8     | 9     | 10    | 13    | 14    | 15    |
+|:----:|:---------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+|      | 15.90           | 15.90 | 15.89 | 15.90 | 15.90 | 15.91 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 |
+|      | 15.90           | 15.91 | 15.90 | 15.91 | 15.90 | 15.90 | 15.91 | 15.90 | 15.90 | 15.90 | 15.90 |
+|      | 15.90           | 15.90 | 15.90 | 15.90 | 15.91 | 15.91 | 15.90 | 15.90 | 15.91 | 15.90 | 15.90 |
+|      | 15.91           | 15.90 | 15.91 | 15.91 | 15.89 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 | 15.90 |
+| *X̄* |                 |       |       |       |       |       |       |       |       |       |       |
+| *R*  |                 |       |       |       |       |       |       |       |       |       |       |
 
 So, go ahead and write down the values of *X̄* and *R* for each subgroup—not very difficult with these data! And yes, you will soon see a few of those zero ranges that I mentioned on [page 21](02-part-b-subgrouped.qmd#sec-optional-extras-page-21). Next compute the values of *X̿* and *R̄*. Finally, compute the control limits for both parts of the chart as described earlier and check that they agree (approximately) with what the Japanese workers had drawn as reproduced here on [page 22](02-part-b-subgrouped.qmd#sec-optional-extras-page-22). My [answers are on page 27](02-part-b-subgrouped.qmd#sec-optional-extras-page-27) if you need them—but first try it yourself here:
 
-As you have seen on [page 22](02-part-b-subgrouped.qmd#sec-optional-extras-page-22), all remained well until the out-of-control signals which began on 27 October. You have read at the top of this page what then happened. After the repair had been carried out during the weekend of 15–16 November and some subsequent data had been collected, new control limits were drawn on the chart from 17 November onward. Meanwhile, someone had checked through the data from 27 October to 14 November and had computed control limits for that period using that whole set of data. If you would like to try out the computations one more time, here are the data recorded over that period (I don't know the reasons for the apparent six-day break followed by a three-day week):
+As you have seen on [page 22](02-part-b-subgrouped.qmd#sec-optional-extras-page-22), all remained well until the out-of-control signals which began on 27 October. You have read at the top of this page what then happened. After the repair had been carried out during the weekend of 15–16 November and some subsequent data had been collected, new control limits were drawn on the chart from 17 November onward. Meanwhile, someone had checked through the data from 27 October to 14 November and had computed control limits for that period using that whole set of data. If you would like to try out the computations one more time, here are the data recorded over that period (I don't know the reasons for the apparent six-day week followed by a three-day week):
 
 []{#sec-optional-extras-page-25}
 
-| 27    | 28    | 29    | 30    | 31    | <sup>11</sup>/1 | 4     | 5     | 6     | 10    | 11    | 12    | 13    | 14    |
-|:-----:|:-----:|:-----:|:-----:|:-----:|:---------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| 15.87 | 15.88 | 15.87 | 15.86 | 15.87 | 15.88           | 15.87 | 15.89 | 15.90 | 15.87 | 15.89 | 15.89 | 15.87 | 15.89 |
-| 15.88 | 15.90 | 15.88 | 15.87 | 15.87 | 15.88           | 15.87 | 15.89 | 15.90 | 15.87 | 15.88 | 15.89 | 15.89 | 15.88 |
-| 15.88 | 15.89 | 15.87 | 15.88 | 15.90 | 15.88           | 15.89 | 15.88 | 15.89 | 15.89 | 15.89 | 15.90 | 15.88 | 15.88 |
-| 15.89 | 15.88 | 15.88 | 15.89 | 15.89 | 15.89            | 15.88 | 15.88 | 15.87 | 15.87 | 15.89 | 15.89 | 15.89 | 15.89 |
-| 15.89 | 15.88 | 15.89 | 15.87 | 15.90 | 15.89           | 15.89 | 15.89 | 15.90 | 15.89 | 15.89 | 15.88 | 15.89 | 15.88 |
-| *X̄* |       |       |       |       |                 |       |       |       |       |       |       |       |       |
-| *R*  |       |       |       |       |                 |       |       |       |       |       |       |       |       |
+|      | 27    | 28    | 29    | 30    | 31    | <sup>11</sup>/1 | 4     | 5     | 6     | 10    | 11    | 12    | 13    | 14    |
+|:----:|:-----:|:-----:|:-----:|:-----:|:-----:|:---------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+|      | 15.87 | 15.88 | 15.87 | 15.86 | 15.87 | 15.88           | 15.89 | 15.90 | 15.89 | 15.89 | 15.87 | 15.89 | 15.89 | 15.88 |
+|      | 15.88 | 15.90 | 15.88 | 15.87 | 15.87 | 15.89           | 15.90 | 15.91 | 15.87 | 15.89 | 15.90 | 15.89 | 15.88 | 15.89 |
+|      | 15.88 | 15.89 | 15.88 | 15.89 | 15.89 | 15.89           | 15.88 | 15.88 | 15.88 | 15.90 | 15.89 | 15.89 | 15.89 | 15.88 |
+|      | 15.89 | 15.89 | 15.89 | 15.87 | 15.90 | 15.88           | 15.89 | 15.89 | 15.89 | 15.90 | 15.89 | 15.88 | 15.88 | 15.88 |
+| *X̄* |       |       |       |       |       |                 |       |       |       |       |       |       |       |       |
+| *R*  |       |       |       |       |       |                 |       |       |       |       |       |       |       |       |
 
 If you'd like to examine this period by drawing the *X̄-R* chart on the graph-paper below, you will see that the process remained in control during this time, albeit with the lower mean and with increased variation. However, you will also see that, despite the problem that had been discovered, it is highly unlikely that any piece manufactured even during this period was anywhere near going outside the specifications of 15.90 mm ± 0.10 mm. This is, of course, an illustration of the value of having improved the process well beyond the minimum that had appeared to be necessary: despite the current perturbation, everything produced *still* remained "fit for purpose" (as conformance to specifications is often described).
 
