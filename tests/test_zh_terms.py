@@ -114,6 +114,23 @@ class ApplyAnswers(unittest.TestCase):
         self.assertEqual(rows[0]["decision"], "")
         self.assertEqual(unsettled, ["control chart: unsure", "story: no answer", "address: no answer"])
 
+    def test_a_second_partial_round_keeps_the_first(self):
+        rows, record, _ = zh.apply_answers([term()], QUESTIONS, answers(comment="谢谢"))
+        partial = {"version": 1, "style": {"address": {"choice": "nin"}}}
+        rows, record, unsettled = zh.apply_answers(rows, QUESTIONS, partial, record)
+        self.assertEqual((rows[0]["decision"], rows[0]["approved_zh"]), ("agree", "控制图"))
+        self.assertEqual(record["passages"]["story"], {"choice": "B", "note": "更自然", "style": "natural"})
+        self.assertEqual(record["style"]["address"]["choice"], "nin")
+        self.assertEqual(record["comment"], "谢谢")
+        self.assertEqual(unsettled, [])
+
+    def test_a_later_unsure_reopens_a_term(self):
+        rows, _, _ = zh.apply_answers([term()], QUESTIONS, answers())
+        given = answers(terms={"control chart": {"unsure": True}})
+        rows, _, unsettled = zh.apply_answers(rows, QUESTIONS, given)
+        self.assertEqual((rows[0]["decision"], rows[0]["approved_zh"]), ("", ""))
+        self.assertEqual(unsettled, ["control chart: unsure"])
+
     def test_answers_that_do_not_fit_the_form_are_refused(self):
         for bad in (answers(version=2), answers(terms={"funnel": {"zh": "漏斗"}}),
                     answers(style={"adress": {"choice": "ni"}}),

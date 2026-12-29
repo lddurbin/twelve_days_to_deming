@@ -147,12 +147,15 @@ def build_form(rows, questions, template):
     return template.replace(PLACEHOLDER, blob)
 
 
-def apply_answers(rows, questions, answers):
+def apply_answers(rows, questions, answers, previous=None):
     """Return (updated rows, record to keep, list of things still to settle).
 
     Nothing is dropped silently: an unknown id is an error, and anything
-    unanswered or marked unsure is listed.
+    unanswered or marked unsure is listed. An item missing from these answers
+    keeps its earlier decision, from the rows or from `previous` (the record
+    of the last round), so a second, partial round can't wipe the first.
     """
+    previous = previous or {}
     if answers.get("version") != questions["version"]:
         raise ReviewError("these answers come from a different version of the form")
 
@@ -166,17 +169,20 @@ def apply_answers(rows, questions, answers):
         row = dict(row)
         answer = terms.get(row["term_en"], {})
         chosen = (answer.get("zh") or "").strip()
-        row["reviewer_notes"] = (answer.get("note") or "").strip()
-        if chosen and not answer.get("unsure"):
+        note = (answer.get("note") or "").strip()
+        if note:
+            row["reviewer_notes"] = note
+        if answer.get("unsure"):
+            row["approved_zh"] = row["decision"] = ""
+        elif chosen:
             row["approved_zh"] = chosen
             row["decision"] = "agree" if chosen == row["zh_suggested"] else "change"
-        else:
-            row["approved_zh"] = row["decision"] = ""
+        if not row["decision"]:
             unsettled.append(f"{row['term_en']}: {'unsure' if answer.get('unsure') else 'no answer'}")
         updated.append(row)
 
     record = {"version": questions["version"], "passages": {}, "style": {},
-              "comment": (answers.get("comment") or "").strip()}
+              "comment": (answers.get("comment") or "").strip() or previous.get("comment", "")}
     for kind, items in (("passages", questions["passages"]), ("style", questions["style"])):
         given = answers.get(kind, {})
         unknown = set(given) - {item["id"] for item in items}
@@ -192,9 +198,11 @@ def apply_answers(rows, questions, answers):
                 valid = {option["id"] for option in item["options"]}
             if choice and choice not in valid:
                 raise ReviewError(f"{item['id']}: '{choice}' isn't one of the options")
+            earlier = previous.get(kind, {}).get(item["id"], {})
+            choice = choice or earlier.get("choice")
             if not choice:
                 unsettled.append(f"{item['id']}: no answer")
-            entry = {"choice": choice, "note": note}
+            entry = {"choice": choice, "note": note or earlier.get("note", "")}
             if kind == "passages" and choice:
                 entry["style"] = item["options"][choice]["style"]
             record[kind][item["id"]] = entry
@@ -231,12 +239,14 @@ def main(argv=None):
             return 0
 
         answers = json.loads(args.answers.read_text(encoding="utf-8"))
-        updated, record, unsettled = apply_answers(rows, questions, answers)
+        previous = json.loads(ANSWERS.read_text(encoding="utf-8")) if ANSWERS.exists() else None
+        updated, record, unsettled = apply_answers(rows, questions, answers, previous)
         write_terms(updated)
         ANSWERS.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8")
         changed = sum(1 for row in updated if row["decision"] == "change")
-        print(f"Updated {len(updated)} terms, {changed} of them changed by the reviewer.")
+        decided = sum(1 for row in updated if row["decision"])
+        print(f"{decided} of {len(updated)} terms decided, {changed} of them changed by the reviewer.")
         if unsettled:
             print("Still to settle with the reviewer:\n  " + "\n  ".join(unsettled))
         print("Now copy the style choices into glossary/zh/style-guide.md.")
