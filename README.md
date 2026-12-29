@@ -127,6 +127,8 @@ Run from the repo root. `npm run help` prints this table in the terminal.
 | `./scripts/check-emphasis.py 3` | Lists italics and bold in Day 3's source PDF that the site lost. Needs the PDFs too, and updates the record in `workflow/validation/emphasis/` |
 | `./scripts/check-validation-staleness.sh` | Lists recorded transcription results that predate the current checking scripts |
 | `Rscript scripts/build-interday-audit.R` | Regenerates the audit of page references, `workflow/inter-day-refs.csv` and `workflow/bare-page-refs.csv` |
+| `python3 scripts/zh-terms.py check` | Checks the Chinese term list, and fails if the reviewer hasn't decided every term. Add `--draft` to allow that |
+| `python3 scripts/zh-terms.py build` | Builds the Chinese reviewer's form, `glossary/zh/review.html`. `apply <file>` reads back their answers |
 | `./scripts/cut-release.sh <version> --dry-run` | Shows the changelog section a release would get, and changes nothing |
 | `./scripts/cut-release.sh <version>` | Writes that section into `CHANGELOG.md` and stages it. Committing, tagging and publishing stay manual |
 

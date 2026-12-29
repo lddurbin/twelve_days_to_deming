@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "passages": [
+    {
+      "id": "explanation",
+      "title_zh": "一段讲解",
+      "title_en": "An explanation",
+      "source_file": "content/days/day-01/11-deming-story.qmd",
+      "source_en": "Whereas the common causes are always there (until the process gets changed in some way—hopefully improved!), the process’s variation may also sometimes be affected by additional causes that are not there all the time—perhaps some one-off happenings or a temporary change in something which has an important influence on how the process behaves. Of course, such additional causes may occur quite often, but if their effect is so small as not to materially affect the way the process behaves then obviously we can’t do much about them, and don’t need to. We can only notice them if there is something to be noticed, i.e. if we can recognise that the nature of the variation changes. Shewhart referred to such additional causes—ones which do noticeably affect the variation—as “assignable” causes of variation; Deming called them “special” causes.",
+      "options": {
+        "A": {
+          "style": "close",
+          "zh": "共同原因始终存在（除非过程以某种方式被改变了——但愿是变得更好！），而过程的变异有时还会受到另外一些原因的影响，这些原因并不是一直都在——也许是某些一次性的事件，也许是某个对过程表现有重要影响的因素发生了暂时的变化。当然，这类额外的原因可能相当频繁地出现，但如果它们的影响很小，不会对过程的表现产生实质影响，那么我们显然拿它们没有多少办法，也不需要有什么办法。只有当确实有东西可以注意到时，也就是说，当我们能够看出变异的性质发生了变化时，我们才能注意到它们。休哈特把这类额外的原因——那些确实明显影响变异的原因——称为变异的“可查明”原因；戴明则称它们为“特殊”原因。"
+        },
+        "B": {
+          "style": "natural",
+          "zh": "共同原因一直都在，除非过程本身变了（但愿是变好了！）。除此之外，有时还会冒出一些平时没有的原因：也许是偶然发生的一件事，也许是某个重要因素临时变了样。这类原因可能并不少见，不过，如果影响小到对过程没什么实际作用，我们拿它没办法，也不必去管。只有当变异的性质明显变了，我们才会察觉到它们。这些确实会明显影响变异的额外原因，休哈特称为“可查明原因”，戴明称为“特殊原因”。"
+        }
+      }
+    },
+    {
+      "id": "anecdote",
+      "title_zh": "一段个人回忆",
+      "title_en": "A personal anecdote",
+      "source_file": "content/days/day-03/01-variation-the-enemy-of-quality.qmd",
+      "source_en": "To be fairly sure of catching the bus, I had to be at the bus-stop by 8.25. To be really sure of catching it, I needed to be there by 8.20. But much of the time I'd then be waiting 10 to 15 minutes, or occasionally longer—often when the weather was cold and raining. (It seemed to rain a lot in England when I was young—and this was a bus-stop, not a bus-shelter!) So I could well be soaking wet and/or freezing cold by the time the bus arrived. Not a good start to the day!",
+      "options": {
+        "A": {
+          "style": "natural",
+          "zh": "想基本赶得上车，我得8点25分前到站；想万无一失，就得8点20分前到。可这样一来，我常常要干等10到15分钟，有时还更久，而且往往是又冷又下雨的日子。（我小时候，英格兰好像总在下雨。再说，那儿只有一块站牌，连个候车亭都没有！）等车来了，我很可能已经淋成了落汤鸡，冻得直打哆嗦。一天就这么开始，真够呛！"
+        },
+        "B": {
+          "style": "close",
+          "zh": "要比较有把握地赶上公交车，我必须在8点25分之前到车站。要真正有把握，我需要在8点20分之前到。但很多时候，这样我就得等上10到15分钟，偶尔还会更久——常常是在又冷又下雨的天气里。（我小时候，英格兰似乎经常下雨——而且那只是一个公交车站，不是候车亭！）所以，等公交车到的时候，我很可能已经浑身湿透，或者冻得发僵，或者两样都有。这可不是一天的好开头！"
+        }
+      }
+    },
+    {
+      "id": "quotation",
+      "title_zh": "一段戴明的原话",
+      "title_en": "A quotation from Deming",
+      "source_file": "content/days/day-12/04-but-what-can-i-do.qmd",
+      "source_en": "The first step is transformation of the individual. This transformation is discontinuous. It comes from understanding of the System of Profound Knowledge. The individual, transformed, will perceive new meaning to his life, to events, to numbers, to interactions between people. Once the individual understands the System of Profound Knowledge, he will apply its principles in every kind of relationship with other people. He will have a basis for judgment of his own decisions and for transformation of the organisation that he belongs to.",
+      "options": {
+        "A": {
+          "style": "close",
+          "zh": "第一步是个人的转型。这种转型是不连续的。它来自对渊博知识系统的理解。转型后的个人，会在自己的生活中、在各种事件中、在数字中、在人与人的互动中看到新的意义。个人一旦理解了渊博知识系统，在与他人的每一种关系中都会运用它的原则。他判断自己的决定时会有依据，推动自己所属组织的转型时也会有依据。"
+        },
+        "B": {
+          "style": "natural",
+          "zh": "第一步，是人自己先转变。这种转变不是一点一点来的，而是一次飞跃。它源于真正懂得渊博知识系统。转变之后，生活、事情、数字、人与人的往来，在他眼里都有了新的意义。懂得了渊博知识系统，他与任何人相处都会用上其中的道理。自己的决定对不对，所在的组织该怎样转型，他心里也就有了根据。"
+        }
+      }
+    }
+  ],
+  "style": [
+    {
+      "id": "tone",
+      "question_zh": "看完上面三段，全书用哪种风格更好？",
+      "question_en": "After the three passages: which style suits the whole course?",
+      "options": [
+        {"id": "close", "zh": "贴近英文原文", "en": "Close to the English"},
+        {"id": "natural", "zh": "更像中文原创", "en": "As if first written in Chinese"},
+        {"id": "mixed", "zh": "戴明的原话贴近原文，其余更像中文原创", "en": "Deming's words close to the English, the rest as if first written in Chinese"}
+      ]
+    },
+    {
+      "id": "address",
+      "question_zh": "作者直接对读者说话时，用“你”还是“您”？",
+      "question_en": "Should the author call the reader 你 or 您?",
+      "options": [
+        {"id": "ni", "zh": "你：我建议你先回头看看第4天的笔记。", "en": "你, informal"},
+        {"id": "nin", "zh": "您：我建议您先回头看看第4天的笔记。", "en": "您, formal"}
+      ]
+    },
+    {
+      "id": "names",
+      "question_zh": "外国人名怎么写？",
+      "question_en": "How should foreign names be written?",
+      "options": [
+        {"id": "translate", "zh": "全部音译，第一次出现时附英文：乔伊纳（Brian Joiner），以后写“乔伊纳”", "en": "All in Chinese, with the English at first mention"},
+        {"id": "known-only", "zh": "只音译常见的名字（戴明、休哈特、田口），其他人保留英文：Brian Joiner", "en": "Only well-known names in Chinese; others stay in English"}
+      ]
+    },
+    {
+      "id": "titles",
+      "question_zh": "没有中文版的英文书，书名怎么写？",
+      "question_en": "How should we write the titles of books with no Chinese edition?",
+      "options": [
+        {"id": "translate", "zh": "译成中文，第一次出现时附英文：《戴明维度》（The Deming Dimension）", "en": "In Chinese, with the English at first mention"},
+        {"id": "english", "zh": "一直用英文书名：The Deming Dimension", "en": "Always the English title"}
+      ]
+    },
+    {
+      "id": "spacing",
+      "question_zh": "中文与数字、英文之间要不要留空格？（其他标点按国家标准，用“”、——、……）",
+      "question_en": "Should there be a space between Chinese and numbers or English? (Other punctuation follows the national standard.)",
+      "options": [
+        {"id": "none", "zh": "不留：第5天学习PDSA循环", "en": "No space"},
+        {"id": "space", "zh": "留：第 5 天学习 PDSA 循环", "en": "Space"}
+      ]
+    },
+    {
+      "id": "units",
+      "question_zh": "英里、英镑这类单位怎么处理？",
+      "question_en": "How should we handle miles, pounds and similar units?",
+      "options": [
+        {"id": "both", "zh": "保留原单位，长度、重量等附公制：60英里（约97公里）；金额不换算", "en": "Keep the original and add metric; don't convert money"},
+        {"id": "metric", "zh": "长度、重量等只写公制：约97公里；金额不换算", "en": "Metric only; don't convert money"},
+        {"id": "original", "zh": "只写原单位：60英里", "en": "Original only"}
+      ]
+    },
+    {
+      "id": "emphasis",
+      "question_zh": "英文用斜体表示强调，中文不适合用斜体。用什么代替？",
+      "question_en": "English uses italics for stress, which don't suit Chinese. What should replace them?",
+      "options": [
+        {"id": "bold", "zh": "加粗：这是<b>整个</b>系统的问题", "en": "Bold"},
+        {"id": "dots", "zh": "着重号：这是<em>整个</em>系统的问题", "en": "Emphasis dots under the characters"},
+        {"id": "words", "zh": "不加标记，靠措辞：这恰恰是整个系统的问题", "en": "No mark; use wording instead"}
+      ]
+    },
+    {
+      "id": "pdsa-note",
+      "question_zh": "中文读者大多熟悉PDCA。第一次出现PDSA时，要不要加一条简短的译注，说明两者的区别？",
+      "question_en": "Most Chinese readers know PDCA. Should a short translator's note explain the difference when PDSA first appears?",
+      "options": [
+        {"id": "yes", "zh": "要", "en": "Yes"},
+        {"id": "no", "zh": "不要，正文已经够清楚", "en": "No, the text is clear enough"}
+      ]
+    },
+    {
+      "id": "credit",
+      "question_zh": "网站会说明译文由AI翻译、由一位母语读者审阅了一部分。你希望署名吗？",
+      "question_en": "The site will say the translation was made with AI and partly reviewed by a native reader. Would you like to be named?",
+      "options": [
+        {"id": "no", "zh": "不署名", "en": "Don't name me"},
+        {"id": "yes", "zh": "署名（请在备注里写上希望使用的名字）", "en": "Name me (write the name in the comment)"},
+        {"id": "later", "zh": "以后再决定", "en": "Decide later"}
+      ]
+    }
+  ]
+}

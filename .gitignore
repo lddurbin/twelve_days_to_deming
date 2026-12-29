@@ -82,3 +82,7 @@ workflow/validation/adjudication/*.html
 # exported. scripts/sample-audit.py reveal folds all three into the committed
 # record under workflow/validation/audits/. See #746.
 workflow/validation/audit/
+
+# The Chinese reviewer's form, built from glossary/zh/ by scripts/zh-terms.py.
+# See issue #1023.
+glossary/zh/review.html
