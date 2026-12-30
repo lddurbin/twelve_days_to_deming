@@ -145,7 +145,7 @@ The Chinese edition uses the build described above, with `zh` in place of `fr`. 
 
 ### Language and addresses
 
-- **Simplified Chinese**, set as `lang: zh`. Quarto turns that into `<html lang="zh-Hans">` and supplies its own Simplified Chinese interface text (tested on Quarto 1.11.9; production builds with 1.10.18, so [#1022](https://github.com/lddurbin/twelve_days_to_deming/issues/1022) confirms it there).
+- **Simplified Chinese**, set as `lang: zh`. Quarto turns that into `<html lang="zh-Hans">` and supplies its own Simplified Chinese interface text. Checked on 1.10.18, the version production builds with, and on every build by [`check-zh-build.sh`](../scripts/check-zh-build.sh).
 - **Served under `/zh/`.** Once the edition launches, the URL policy in `AGENTS.md` applies and these addresses are permanent.
 - **Traditional Chinese, if it ever comes, gets its own address.** It won't replace or share `/zh/`.
 
@@ -197,7 +197,17 @@ Chinese and English answers stay separate, as decided in #530. This isn't automa
 
 ### Launch
 
-All 12 days launch together, with a `DEPLOY_ZH` variable that works as `DEPLOY_FR` does above. It's off by default, and turning it off again is the rollback. The native reader needs a private way to see pages before then ([#1022](https://github.com/lddurbin/twelve_days_to_deming/issues/1022)).
+All 12 days launch together, with a `DEPLOY_ZH` variable that works as `DEPLOY_FR` does above. It's off by default, and turning it off again is the rollback. Before turning it on, move `OLDEST_TAG` in [`deploy.yml`](../.github/workflows/deploy.yml) to a tag that has `_quarto-zh.yml`, because the build can't render Chinese from an older one.
+
+**Reading it before launch.** The staging site always has the current Chinese pages, at `https://twelve-days-to-deming-staging.vercel.app/zh/`, behind the staging username and password. `deploy.yml` renders them in a separate job, `build-zh`, and only staging downloads the result, so they never enter the files production ships. Pull-request previews don't include them, because anyone with the link can open those.
+
+### Search
+
+Quarto's search works in Chinese. It matches text anywhere in a page, so Chinese not having spaces between words doesn't matter, and single characters work too. Tested in Chrome on 1.10.18, with the notes from `glossary/zh/terms.csv` standing in for pages. Three things don't work:
+
+- **Results often don't show the match.** Quarto trims the preview at a space, and Chinese has none, so a match deep in a page shows the start of that page's text, with nothing highlighted.
+- **Words separated by a space** (统计 过程) only match that exact text, space included.
+- **Traditional characters** don't find Simplified ones: 過程 doesn't find 过程.
 
 ### What readers are told
 

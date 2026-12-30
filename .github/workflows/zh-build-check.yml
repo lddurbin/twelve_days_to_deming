@@ -1,0 +1,58 @@
+name: ZH Build Check
+
+permissions:
+  contents: read
+
+# Renders the Chinese profile on pull requests that touch it, and never
+# deploys. See #1022. It can't be a required check: a path-filtered check
+# never reports on the PRs it skips, which would block them.
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - 'content-zh/**'
+      - '*.zh.qmd'
+      - '_quarto-zh.yml'
+      - '_quarto.yml'
+      - 'scripts/check-zh-build.sh'
+      - '.github/workflows/zh-build-check.yml'
+      - '.github/actions/setup-r-quarto/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Opt r-lib/actions into Node 24 ahead of the Sept 2026 Node 20 removal.
+# Remove once r-lib publishes a v3 tag that runs on Node 24 natively.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  render-zh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+    - name: Set up R, Pandoc and Quarto
+      uses: ./.github/actions/setup-r-quarto
+
+    # Not deploy.yml's key. A cache key is saved once, so if this job and the
+    # English build shared one, whichever finished first would drop the
+    # other's pages. deploy.yml's build-zh job uses this same key.
+    - name: Cache Quarto freeze outputs
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+      with:
+        path: _freeze
+        key: ${{ runner.os }}-freeze-zh-${{ hashFiles('renv.lock', 'R/**/*.R', 'R/data/**', 'filters/**/*.lua') }}-${{ github.sha }}
+        restore-keys: |
+          ${{ runner.os }}-freeze-zh-${{ hashFiles('renv.lock', 'R/**/*.R', 'R/data/**', 'filters/**/*.lua') }}-
+
+    - name: Render the Chinese edition
+      run: quarto render --profile zh
+
+    - name: Check the Chinese edition
+      run: ./scripts/check-zh-build.sh

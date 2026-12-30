@@ -126,6 +126,14 @@ jobs:
       if: vars.DEPLOY_FR == 'true'
       run: quarto render --profile fr
 
+    # The same switch for the Chinese edition (#1022), also off by default and
+    # also after EN. While it's off, build-zh below renders Chinese for
+    # staging only. Before turning it on, move OLDEST_TAG above to a tag that
+    # has _quarto-zh.yml, or a rollback to an older one fails here.
+    - name: Build Quarto book (ZH)
+      if: vars.DEPLOY_ZH == 'true'
+      run: quarto render --profile zh
+
     # Stays on the build job deliberately: this validates what the build
     # produced, and that reasoning holds for every future consumer of the
     # artifact, not just the rsync below.
@@ -133,6 +141,7 @@ jobs:
       id: smoke
       env:
         DEPLOY_FR: ${{ vars.DEPLOY_FR }}
+        DEPLOY_ZH: ${{ vars.DEPLOY_ZH }}
       run: |
         echo "Checking index.html exists..."
         test -f _book/index.html || { echo "FAIL: _book/index.html missing"; exit 1; }
@@ -181,6 +190,16 @@ jobs:
           echo "DEPLOY_FR not 'true' — skipping FR assertions (EN-only deploy)"
         fi
 
+        # Production must have no Chinese pages until the edition launches.
+        if [ "$DEPLOY_ZH" = "true" ]; then
+          ./scripts/check-zh-build.sh
+        elif [ -e _book/zh ]; then
+          echo "FAIL: _book/zh exists but DEPLOY_ZH is not 'true'"
+          exit 1
+        else
+          echo "DEPLOY_ZH not 'true' — no Chinese pages in this build"
+        fi
+
         echo "Smoke test passed"
 
         # Published as a job output so the deploy job can assert the artifact
@@ -224,6 +243,48 @@ jobs:
         if-no-files-found: error
         # Long enough to pull the exact bytes of a bad deploy for comparison,
         # short enough that a ~37MB artifact per merge doesn't accumulate.
+        retention-days: 7
+
+  # Renders the Chinese edition for staging, so its reviewer can read it
+  # before launch (#1022). It's a separate job with its own artifact so that
+  # unlaunched pages never enter the `site` artifact production ships, and a
+  # broken Chinese page can't stop an English deploy.
+  #
+  # Skipped once DEPLOY_ZH is on, because `site` then has the Chinese pages.
+  build-zh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.ref == 'refs/heads/main' && inputs.deploy_tag == '' && vars.DEPLOY_ZH != 'true'
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+    - name: Set up R, Pandoc and Quarto
+      uses: ./.github/actions/setup-r-quarto
+
+    # Its own key, not the build job's. zh-build-check.yml explains why.
+    - name: Cache Quarto freeze outputs
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+      with:
+        path: _freeze
+        key: ${{ runner.os }}-freeze-zh-${{ hashFiles('renv.lock', 'R/**/*.R', 'R/data/**', 'filters/**/*.lua') }}-${{ github.sha }}
+        restore-keys: |
+          ${{ runner.os }}-freeze-zh-${{ hashFiles('renv.lock', 'R/**/*.R', 'R/data/**', 'filters/**/*.lua') }}-
+
+    - name: Render the Chinese edition
+      run: quarto render --profile zh
+
+    - name: Check the Chinese edition
+      run: ./scripts/check-zh-build.sh
+
+    - name: Upload Chinese artifact
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+      with:
+        name: site-zh
+        path: _book/zh
+        include-hidden-files: true
+        if-no-files-found: error
         retention-days: 7
 
   deploy:
@@ -539,11 +600,17 @@ jobs:
   #
   # Skipped on a rollback: staging tracks main, not what production is
   # serving.
+  #
+  # `!cancelled()` lets it run when build-zh was skipped or failed. After a
+  # failure staging has no Chinese pages until the next good build, and the
+  # run is red.
   staging:
-    needs: build
+    needs: [build, build-zh]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.ref == 'refs/heads/main' && inputs.deploy_tag == ''
+    if: >-
+      !cancelled() && needs.build.result == 'success'
+      && github.ref == 'refs/heads/main' && inputs.deploy_tag == ''
     permissions:
       contents: read
     # VERCEL_TOKEN here is its own secret, not shared with the `preview`
@@ -560,6 +627,14 @@ jobs:
       with:
         name: site
         path: _book
+
+    # The unlaunched Chinese edition, at /zh/, behind staging's login.
+    - name: Download Chinese artifact
+      if: needs.build-zh.result == 'success'
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+      with:
+        name: site-zh
+        path: _book/zh
 
     # Access control and noindex both apply from this first deploy, not as
     # a follow-up — see #536. Basic Auth is a hand-rolled Edge Middleware
