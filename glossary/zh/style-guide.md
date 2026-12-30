@@ -31,7 +31,7 @@ The form doesn't show the reviewer these suggestions, so that they don't sway th
 
 **Punctuation.** Full-width Chinese punctuation: ，。；：？！（）. Quotation marks are “ ” with ‘ ’ inside, dashes are ——, and an ellipsis is ……. Use 《》 for books, films and articles, and 、 between items in a list.
 
-**Numbers.** Arabic numerals for data, dates, times, days and page numbers: 第5天, 1989年7月. Chinese numerals in set phrases and approved terms: 管理十四要点.
+**Numbers.** Arabic numerals for data, dates, times, days and page numbers: 第5天, 1989年7月. Chinese numerals in set phrases and approved terms: 管理十四要点. Every number in the English must appear in the Chinese, in either form. Exceptions go in [`number-exceptions.csv`](number-exceptions.csv).
 
 **Emphasis.** Never use italics. Neave stresses words often, and Chinese needs less of it. Drop the stress where the Chinese word order already carries it.
 

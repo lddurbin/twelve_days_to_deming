@@ -83,8 +83,8 @@ jobs:
 
     - name: Set up R
       uses: ./.github/actions/setup-r-quarto
+      # Pandoc, because test-chapter.R checks how Chinese text renders (#1024).
       with:
-        pandoc: 'false'
         quarto: 'false'
 
     - name: Run R unit tests
