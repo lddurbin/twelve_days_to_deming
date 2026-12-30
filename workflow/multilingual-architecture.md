@@ -187,13 +187,19 @@ The random passages measure the checks. If the reader finds problems there, the 
 
 Day 5 goes first and is read in full. The other days are translated only if that review says to continue ([#1030](https://github.com/lddurbin/twelve_days_to_deming/issues/1030)).
 
+**Never edit a page in `content-zh/` by hand.** [`zh-chapter.R`](../scripts/zh-chapter.R) builds it from the English page and the translations in `workflow/zh/passages/`, and the R tests fail if the two differ. To correct a page, put the corrected passages in a draft and run `write` again.
+
+**What stops a page being written:** a missing, empty or repeated passage; a link, anchor or tag lost, added or moved out of place; a different number of headings, list items or table cells; or a number that isn't in the Chinese. If a number is right to leave out or write another way, add it to [`number-exceptions.csv`](../glossary/zh/number-exceptions.csv) with the reason. An agreed term translated another way is only a warning.
+
+**When the English changes later,** `zh-chapter.R check` lists the passages affected. It's a warning, so it never holds up a fix to the English. `prepare` then shows which passages need translating again.
+
 **Quotations from published books**, including Deming's, are our own translations using the agreed terms. Published Chinese translations are in copyright: use them to settle terms, not to copy from.
 
 **The English is the source.** If translating turns up a mistake in the English, fix it there first, then translate. Translation choices go in the review records, not in `docs/deviations/`, which covers differences between the English site and Neave's PDFs.
 
 ### Saved answers
 
-Chinese and English answers stay separate, as decided in #530. This isn't automatic: all 412 storage keys are written into the pages as their English path, such as `content/days/day-05/02-points-7-to-14.qmd#p7_owq`. Copied unchanged, both editions would read and overwrite the same answers. The translation tool must change `content/` to `content-zh/` in each key. Nothing else in the code cells changes, apart from translated text.
+Chinese and English answers stay separate, as decided in #530. This isn't automatic: all 412 storage keys are written into the pages as their English path, such as `content/days/day-05/02-points-7-to-14.qmd#p7_owq`. Copied unchanged, both editions would read and overwrite the same answers. `zh-chapter.R` changes `content/` to `content-zh/` in each key. Nothing else in the code cells changes, apart from translated text.
 
 ### Launch
 
@@ -223,9 +229,9 @@ It must not say or suggest that Dr Neave read or approved the Chinese text. He a
 
 | French work | Chinese edition |
 |---|---|
-| `prose-extract.R`, `code-string-extract.R`, `roundtrip.R` | Reused, and extended where [#1024](https://github.com/lddurbin/twelve_days_to_deming/issues/1024) needs it |
+| `prose-extract.R`, `code-string-extract.R`, `roundtrip.R` | Reused. [`chapter.R`](../R/translation/chapter.R) builds on them |
 | `glossary-match.R` | Reused to find which agreed terms appear in a chapter |
-| `glossary-corpus.R` | Reused to supply the text that `glossary-match.R` searches |
+| `glossary-corpus.R` | Not used. `chapter.R` searches one page at a time |
 | `glossary-discover.R`, `glossary-assemble.R`, `glossary-review.R`, `glossary-lock.R`, and the scripts that run them | Not used. They build and process the 613-row French list |
 | `glossary/*.csv` and `glossary/REVIEWING.md` | Not used. Chinese terms live in `glossary/zh/` |
 | `_quarto-fr.yml`, `fr-build-check.yml`, `DEPLOY_FR` | Copied as a pattern |

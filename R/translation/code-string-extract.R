@@ -100,7 +100,7 @@
 # (OJS object literals use `name: value`, not R's `name = value`.) The enclosing
 # call must be one of these constructors so an unrelated `label:`/`placeholder:`
 # key elsewhere is never grabbed.
-.OJS_INPUT_FUNCS <- c("Inputs.textarea", "Inputs.text", "Inputs.button")
+.OJS_INPUT_FUNCS <- c("Inputs.textarea", "Inputs.text", "Inputs.button", "Inputs.number")
 .OJS_LABEL_PROPS <- c("label", "placeholder")
 
 # JS object-PROPERTY assignments whose RHS string literal is user-facing. Keyed
@@ -420,7 +420,10 @@
 # JS/OJS surfaces emit TWO kinds, chosen by the position (an aria-label attribute
 # vs a visible textContent). Threading the kind out of the matcher keeps the
 # decision in one place.
-.ojs_js_literal_kind <- function(line, lit) {
+#
+# `calls` holds the calls still open from earlier lines (see .open_calls). Most
+# pages put `Inputs.textarea({` on one line and `label:` on the next.
+.ojs_js_literal_kind <- function(line, lit, calls = character(0)) {
   pre <- substr(line, 1L, lit$open_col - 1L)
 
   # --- OJS object property: `name: "..."` immediately before the quote --------
@@ -429,8 +432,8 @@
   prop_m <- regexec("([A-Za-z_][A-Za-z0-9_]*)[ \t]*:[ \t]*$", pre, perl = TRUE)
   prop_g <- regmatches(pre, prop_m)[[1]]
   if (length(prop_g) == 2 && prop_g[2] %in% .OJS_LABEL_PROPS) {
-    enclosing <- .nearest_enclosing_call(pre)
-    if (!is.null(enclosing) && enclosing %in% .OJS_INPUT_FUNCS) {
+    open <- .open_calls(pre, calls)
+    if (length(open) && open[length(open)] %in% .OJS_INPUT_FUNCS) {
       return("ui-string")
     }
   }
@@ -568,12 +571,14 @@
 #'        PRIOR line). When TRUE, a string literal that is the FIRST token on the
 #'        line is taken as the announce message (kind `aria-label`). The caller
 #'        maintains this with .update_announce_call_context().
-.scan_ojs_js_line_literals <- function(line, in_announce_call = FALSE) {
+#' @param calls the calls left open by earlier lines, from .open_calls().
+.scan_ojs_js_line_literals <- function(line, in_announce_call = FALSE,
+                                       calls = character(0)) {
   lits <- .tokenize_string_literals(line)
   keep <- list()
   for (li in seq_along(lits)) {
     lit <- lits[[li]]
-    kind <- .ojs_js_literal_kind(line, lit)
+    kind <- .ojs_js_literal_kind(line, lit, calls)
     # Multi-line announce call: the message literal sits on its OWN line, flush
     # after the opener on the previous line. We accept ONLY the FIRST literal on
     # such a continuation line, and only when nothing but whitespace precedes it,
@@ -595,6 +600,37 @@
     }
   }
   keep
+}
+
+# ---------------------------------------------------------------------------
+# Cross-line tracker of open calls (issue #1024).
+# ---------------------------------------------------------------------------
+#' The names of the calls still open at the end of `code`, outermost first.
+#' `calls` is what earlier lines left open, so passing each result on to the
+#' next line tracks a call across lines. Parens inside string literals don't
+#' count. A paren with no name before it is "".
+.open_calls <- function(code, calls = character(0)) {
+  code <- .blank_literals(code)
+  parens <- gregexpr("[A-Za-z0-9_.$]*[ \t]*\\(|\\)", code, perl = TRUE)
+  for (paren in regmatches(code, parens)[[1]]) {
+    calls <- if (paren == ")") head(calls, -1L)
+             else c(calls, sub("[ \t]*\\($", "", paren, perl = TRUE))
+  }
+  calls
+}
+
+#' Replace the content of every string literal on a line with spaces.
+.blank_literals <- function(line) {
+  for (lit in .tokenize_string_literals(line)) {
+    if (lit$inner_end >= lit$inner_start) {
+      line <- paste0(
+        substr(line, 1L, lit$inner_start - 1L),
+        strrep(" ", lit$inner_end - lit$inner_start + 1L),
+        substr(line, lit$inner_end + 1L, nchar(line))
+      )
+    }
+  }
+  line
 }
 
 # ---------------------------------------------------------------------------
@@ -622,17 +658,7 @@
   line_starts_in <- state$in_call
 
   # Blank out string-literal content so parens inside strings don't skew depth.
-  lits <- .tokenize_string_literals(line)
-  masked <- line
-  for (lit in lits) {
-    if (lit$inner_end >= lit$inner_start) {
-      masked <- paste0(
-        substr(masked, 1L, lit$inner_start - 1L),
-        strrep(" ", lit$inner_end - lit$inner_start + 1L),
-        substr(masked, lit$inner_end + 1L, nchar(masked))
-      )
-    }
-  }
+  masked <- .blank_literals(line)
 
   in_call <- state$in_call
   depth <- state$depth
@@ -734,19 +760,7 @@
   line_starts_in <- state$in_params
 
   # Blank out string-literal content so parens within strings don't skew depth.
-  lits <- .tokenize_string_literals(line)
-  masked <- line
-  if (length(lits)) {
-    for (lit in lits) {
-      if (lit$inner_end >= lit$inner_start) {
-        masked <- paste0(
-          substr(masked, 1L, lit$inner_start - 1L),
-          strrep(" ", lit$inner_end - lit$inner_start + 1L),
-          substr(masked, lit$inner_end + 1L, nchar(masked))
-        )
-      }
-    }
-  }
+  masked <- .blank_literals(line)
 
   in_params <- state$in_params
   depth <- state$depth

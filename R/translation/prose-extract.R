@@ -22,7 +22,7 @@
 #
 # What is STRUCTURAL (never emitted as translatable prose):
 #   * YAML front matter, except the VALUES of translatable keys
-#     (title / subtitle / description) which become their own prose segments.
+#     (title / pagetitle / subtitle / description) which become their own prose segments.
 #   * Fenced code blocks (``` / ```{...} / ~~~), bodies AND fences.
 #   * Lines that are purely an HTML structural tag (<div ...>, </div>,
 #     <details>, <summary> alone, <button ...>, </button>, <figure>, <table> …).
@@ -121,7 +121,7 @@ suppressPackageStartupMessages({
 # ---------------------------------------------------------------------------
 
 # Translatable YAML keys: only the VALUES of these keys are prose.
-TRANSLATABLE_YAML_KEYS <- c("title", "subtitle", "description")
+TRANSLATABLE_YAML_KEYS <- c("title", "pagetitle", "subtitle", "description")
 
 # A line is a fence opener/closer for fenced CODE if it starts (after optional
 # indentation) with ``` or ~~~ (3+). Quarto code chunks use ```{...}; plain
@@ -450,6 +450,7 @@ extract_qmd <- function(path, rel_path = path) {
   code_is_r <- FALSE  # is the currently-open fenced chunk an ```{r} chunk?
   code_is_ojs <- FALSE  # is the currently-open fenced chunk an ```{ojs} chunk?
   code_fctx <- .func_param_context_init()  # cross-line function-param tracker
+  ojs_calls <- character(0)  # calls left open by earlier lines of an ojs chunk
   code_fence_re <- NULL
   block_start <- 0L  # start of an open prose block, 0 if none
 
@@ -486,7 +487,7 @@ extract_qmd <- function(path, rel_path = path) {
         # (Inputs.* label:/placeholder: values) via the SAME sub-line machinery.
         # The matcher returns a per-literal kind (`ui-string`); we carry the OJS
         # field's enclosing-call name as the interface-context hint.
-        for (lit in .scan_ojs_js_line_literals(ln)) {
+        for (lit in .scan_ojs_js_line_literals(ln, calls = ojs_calls)) {
           o <- next_ord(lit$kind)
           seg <- .build_subline_segment(
             rel_path, lit$kind, o, i,
@@ -495,6 +496,7 @@ extract_qmd <- function(path, rel_path = path) {
           )
           segments[[length(segments) + 1L]] <- seg
         }
+        ojs_calls <- .open_calls(ln, ojs_calls)
       }
       i <- i + 1L
       next
@@ -516,6 +518,7 @@ extract_qmd <- function(path, rel_path = path) {
       # cell-name separator (space/tab), or an options comma.
       code_is_ojs <- grepl("^[ \t]*`{3,}\\{ojs[ \t,}]", ln, perl = TRUE)
       code_fctx <- .func_param_context_init()  # fresh paren context per chunk
+      ojs_calls <- character(0)
       i <- i + 1L
       next
     }

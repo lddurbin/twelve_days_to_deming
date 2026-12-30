@@ -86,3 +86,8 @@ workflow/validation/audit/
 # The Chinese reviewer's form, built from glossary/zh/ by scripts/zh-terms.py.
 # See issue #1023.
 glossary/zh/review.html
+
+# Briefs and drafts for the Chinese translation. scripts/zh-chapter.R turns a
+# draft into the page and its record in workflow/zh/passages/, which are
+# tracked. See issue #1024.
+workflow/zh/work/

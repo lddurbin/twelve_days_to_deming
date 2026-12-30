@@ -131,6 +131,9 @@ Run from the repo root. `npm run help` prints this table in the terminal.
 | `Rscript scripts/build-interday-audit.R` | Regenerates the audit of page references, `workflow/inter-day-refs.csv` and `workflow/bare-page-refs.csv` |
 | `python3 scripts/zh-terms.py check` | Checks the Chinese term list, and fails if the reviewer hasn't decided every term. Add `--draft` to allow that |
 | `python3 scripts/zh-terms.py build` | Builds the Chinese reviewer's form, `glossary/zh/review.html`. `apply <file>` reads back their answers |
+| `Rscript scripts/zh-chapter.R prepare <page.qmd>` | Writes a brief for translating that page into Chinese: its passages, terms and style guide |
+| `Rscript scripts/zh-chapter.R write <page.qmd>` | Checks the translated draft and builds the Chinese page from it. Writes nothing if anything was lost |
+| `Rscript scripts/zh-chapter.R check` | Checks every translated page, and lists English that changed since it was translated |
 | `./scripts/cut-release.sh <version> --dry-run` | Shows the changelog section a release would get, and changes nothing |
 | `./scripts/cut-release.sh <version>` | Writes that section into `CHANGELOG.md` and stages it. Committing, tagging and publishing stay manual |
 

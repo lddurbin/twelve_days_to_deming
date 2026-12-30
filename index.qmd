@@ -137,7 +137,7 @@ It is, of course, likely that your preferred starting-time will generally, if no
 you want to keep an eye on my guidance about timing but also prefer to avoid having to keep carrying out
 simple arithmetic on the time-difference, it might be sensible to adjust a clock or watch in order to synchronise with my starting-time.
 
-## Self-study or group-learning
+## Self-study or group-learning {#self-study-or-group-learning}
 
 Finally, while developing this course, I have primarily been thinking of it as being used for self-study so that,
 in particular, the activities are reasonable and feasible for an individual student to carry out. (I have special
