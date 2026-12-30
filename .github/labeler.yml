@@ -21,6 +21,7 @@
           - _quarto.yml
           - _quarto-en.yml
           - _quarto-fr.yml
+          - _quarto-zh.yml
           # The old domain's bridge and redirects, and the script that takes
           # in the saved answers the bridge sends.
           - scripts/build-old-origin-bridge.R
@@ -30,6 +31,8 @@
           # Which address each page tells search engines is the real one.
           - scripts/add-canonical-links.R
           - R/functions/canonical-links.R
+          # Keeps a broken Chinese edition from shipping.
+          - scripts/check-zh-build.sh
           # The response headers, the check on what each deploy serves, and
           # the firewall's rate limit.
           - scripts/security-headers.sh

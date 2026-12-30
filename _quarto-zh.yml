@@ -1,0 +1,23 @@
+# The Simplified Chinese edition (#1019). Render it with
+# `quarto render --profile zh`, always after the English render, which clears
+# _book/. See workflow/multilingual-architecture.md, "Chinese edition".
+
+# Quarto turns `zh` into <html lang="zh-Hans"> and uses its own Simplified
+# Chinese interface text.
+lang: zh
+
+project:
+  output-dir: _book/zh
+  resources:
+    # _quarto.yml's resource patterns also match the English build already in
+    # _book/, and would copy parts of it into _book/zh/_book/.
+    - "!_book/**"
+
+book:
+  # From glossary/zh/terms.csv. Not yet approved by the native reader (#1023).
+  title: "十二天走近戴明"
+  # Without /zh, this edition's sitemap would list addresses that don't exist.
+  site-url: https://learndeming.org/zh
+  chapters:
+    - index.zh.qmd
+    - welcome.zh.qmd

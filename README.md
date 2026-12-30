@@ -114,6 +114,8 @@ Run from the repo root. `npm run help` prints this table in the terminal.
 | --- | --- |
 | `quarto preview` | Previews the book locally, reloading as you edit |
 | `quarto render` | Builds the full book into `_book/`. Never run two renders at once in the same checkout |
+| `quarto render --profile zh` | Builds the Chinese edition into `_book/zh/`. Run it after `quarto render`, which clears `_book/` |
+| `./scripts/check-zh-build.sh` | Checks that build: every page is there and in Simplified Chinese |
 | `npm test` | Runs the JavaScript tests once |
 | `npm run test:watch` | Runs the JavaScript tests again on every change |
 | `Rscript -e 'testthat::test_dir("tests/testthat")'` | Runs the R tests |

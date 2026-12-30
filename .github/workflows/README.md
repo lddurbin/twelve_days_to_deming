@@ -14,7 +14,7 @@ This workflow automatically builds and deploys your Quarto book to your remote s
 
 ### 2. How It Works
 
-The workflow runs as three jobs: `build`, `deploy`, and `staging`.
+The workflow runs as five jobs: `build`, `build-zh`, `deploy`, `vercel-production` and `staging`.
 
 It runs no unit tests. The JS and R suites (`unit-tests.yml`) and the Python
 suite (`scorer-tests.yml`) are required checks on every PR, and `main` requires
@@ -30,6 +30,8 @@ passed them. See #858.
 6. **Verify canonical links** — every sitemap page names itself canonical (#896)
 7. **Build the old-origin bridge** — `_bridge/`, a bridge page per page plus an `.htaccess` 301 (#888)
 8. **Upload** `_book` as the `site` artifact, and `_bridge` as the `old-origin-bridge` artifact
+
+**`build-zh`** — renders the Chinese edition and uploads `_book/zh` as the `site-zh` artifact, which only `staging` downloads. It's how the reviewer reads Chinese pages before launch (#1022). Skipped once the `DEPLOY_ZH` variable is `true`, because `build` then renders Chinese into the `site` artifact for every host.
 
 **`deploy`** — ships the `old-origin-bridge` artifact to `deming.leedurbin.co.nz`, not the site (#888). It stays after #901 replaces the bridge with a permanent 301, shipping just the `.htaccess`, and SiteGround never holds a fallback copy of the site (#685). Runs only on `main`. That includes a rollback, which is a dispatch on `main` with a `deploy_tag` input (see [docs/ROLLBACK.md](../../docs/ROLLBACK.md) Option 2):
 1. **Download** the `old-origin-bridge` artifact and check it arrived complete
