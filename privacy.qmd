@@ -14,14 +14,24 @@ This site uses [Simple Analytics](https://www.simpleanalytics.com/) to see, in a
 
 - **No cookies.** Simple Analytics doesn't set any, so no cookie banner is needed.
 - **EU-hosted**, outside the advertising-data ecosystem that most mainstream analytics tools sit inside.
-- **No personal data.** It records that a page was viewed, not who viewed it — there's no identifier that ties one of your visits to the next.
+- **No personal data.** It records that a page was viewed, not who viewed it — there's no identifier that ties one of your visits to the next. Along with the page, it receives the page that linked you here, your browser and operating system, screen size, language and time zone, how long the page was open and how far you scrolled. It says it [drops your IP address](https://docs.simpleanalytics.com/what-we-collect) from every request.
 - **Honours Do Not Track.** If your browser sends a Do Not Track signal, Simple Analytics drops your visit entirely rather than collecting a reduced version of it. That's the vendor's default, and this site writes the setting out explicitly anyway so the stance is visible in the configuration rather than merely assumed. It means the numbers I see slightly undercount real readers, which I'd rather have than override anyone's stated preference.
 
 A small number of named actions on this site — for example, opening the feedback email link or turning on the dyslexia-friendly font — are also sent to Simple Analytics as events, so I can tell whether specific features are actually being used. These events carry no more identifying information than a page view does.
 
+## The services that deliver these pages
+
+Opening any web page tells the server it comes from your IP address, which browser you're using and what you asked for. This site is no exception, and three companies are involved:
+
+- **[Vercel](https://vercel.com/legal/privacy-notice)** hosts the site, so it receives every request. I can see the IP addresses of recent visitors in its firewall screen, going back about a day. I use that to deal with traffic that could take the site down, not to follow what anyone reads.
+- **[jsDelivr](https://www.jsdelivr.com/terms/privacy-policy)** supplies some of the code behind the interactive activities and the mathematical formulas. On pages that have either, your browser fetches that code from jsDelivr directly. It's told that you're on this site, but not which page.
+- **[SiteGround](https://www.siteground.com/privacy.htm)** hosts this course's old address, `deming.leedurbin.co.nz`, and keeps logs of visits there. I can look back through them for up to 30 days.
+
+None of them is sent anything you write in the course.
+
 ## When you send me something
 
-Everything above happens in the background. Four things on this site let you send me something on purpose, and none of them send anything unless you choose to.
+Everything above happens in the background. Five things on this site let you send me something on purpose, and none of them send anything unless you choose to.
 
 **The thumbs up or down at the end of each chapter.** Clicking one records a single value — up or down, plus which chapter you were on — as a Simple Analytics event, exactly like the events described above. Nothing else goes with it.
 
@@ -31,11 +41,11 @@ This site is a set of static files with no server behind it, which means there i
 
 What this site sends with your words is the chapter you were on and whether you'd clicked thumbs-up or thumbs-down. That's the whole of it — no name, no email address, and nothing about the rest of your reading.
 
-One thing worth being plain about, though: like any request to any server anywhere, this one arrives at Web3Forms carrying your IP address and your browser's user-agent string. That's a property of how the web works rather than something this site asks for or does anything with, but Web3Forms records them alongside the submission, and their [privacy policy](https://web3forms.com/privacy) governs what happens to them from there. It is the one place on this site where something sent to me could, in principle, be traced back to a person — so it's worth knowing before you use it rather than after.
+One thing worth being plain about, though: like any request to any server anywhere, this one arrives at Web3Forms carrying your IP address and your browser's user-agent string. That's a property of how the web works rather than something this site asks for or does anything with, but Web3Forms records them alongside the submission, and their [privacy policy](https://web3forms.com/privacy) governs what happens to them from there. That means what you write here could, in principle, be traced back to you — so it's worth knowing before you use it rather than after.
 
 The box is entirely optional. If you leave it empty, nothing is sent at all, and the thumbs rating on its own never goes anywhere near it.
 
-If that send fails for any reason, you'll be offered an ordinary email link instead — which, unlike everything else on this page, would show me your email address. That's your call to make at the time, and declining it costs you nothing.
+If that send fails for any reason, you'll be offered an ordinary email link instead, and using it would show me your email address. That's your call to make at the time, and declining it costs you nothing.
 
 **The "Found an error?" link in every page's footer.** This is for telling me that a word, number or emphasis differs from Neave's original. It offers two routes, and this site sends nothing through either of them itself — each one only opens something you then choose whether to send:
 
@@ -46,9 +56,11 @@ Clicking either one is also recorded as one of the named Simple Analytics events
 
 **The testimonial form**, linked from [Share Your Experience](/share-your-experience.html) and hosted by [Tally](https://tally.so/). It's a normal form: you can see every field before you fill anything in. It only asks for your name and role if you've said you're happy to be quoted, and an email address is optional and used only if I need to reply to you.
 
+**The "Send email" link in the Preferences panel.** This opens your own email program with a message already started, including the title and address of the page you were on. Sending it shows me your email address. Clicking the link is also recorded as a Simple Analytics event.
+
 ## What stays on your device
 
-Your reading preferences — light/dark theme and the dyslexia-friendly font toggle — are saved with your browser's `localStorage`, not sent to me or anyone else. The same is true of your progress through the Day 3 funnel experiment, which chapters you've given a thumbs up or down, and a rough count of time spent reading that the site uses to decide whether to ask you for feedback at all. This data lives only in your browser and is used only to restore your preferences and progress, and to avoid asking you the same thing twice.
+Your reading preferences — light/dark theme and the dyslexia-friendly font toggle — are saved with your browser's `localStorage`, not sent to me or anyone else. The same is true of your progress through the Day 3 funnel experiment, which chapters you've given a thumbs up or down, and a record of your reading: roughly how long you've spent, the dates you visited, the chapters you've opened, how many activities you've used, and how you responded if you were asked for feedback. The site uses that record to decide whether to ask you for feedback at all. It's labelled with a random ID for this browser, which is never sent anywhere either. This data lives only in your browser and is used only to restore your preferences and progress, and to avoid asking you the same thing twice.
 
 **Your written answers.** The notes and activity responses you type into the course itself — every text box across all 12 days — are saved locally the same way, as you type. As with the send-on-purpose text box described above, this site has no server behind it, so there is nowhere on `learndeming.org` that could receive what you write here even if it wanted to: it never leaves your browser at all. That's a genuine improvement over having no saving at all, where anything you wrote would simply be lost on refresh — but it also means the same caution applies as to everything else on this page.
 
