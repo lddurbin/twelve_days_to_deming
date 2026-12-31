@@ -40,6 +40,14 @@ The accounts epic ([#529](https://github.com/lddurbin/twelve_days_to_deming/issu
 
 This rule is inert with respect to `structure-check.yml`, which validates `.qmd` files against `workflow/validation/*.yml` manifests, not against this file.
 
+## Data governance
+
+[`DATA-GOVERNANCE.md`](DATA-GOVERNANCE.md) records what the site holds about readers today, who receives it, who can read it and how long it's kept. `privacy.qmd` has to agree with it.
+
+- **A PR that collects, stores, sends or logs something new about a reader updates it in the same PR**, and `privacy.qmd` too if what readers are told changes. So does a PR that stops doing any of those. A new `localStorage` key counts, and so does a new `track()` event.
+- **A new third party is listed before the code that uses it merges.** That covers any host added to the CSP in `_quarto.yml`, and any outside form the site links to for collecting something from readers.
+- **It describes what's true, not what's planned.** Each part of accounts goes in as it ships.
+
 ## Merge workflow
 
 GitHub's merge queue is **not available** on `main` — it's a personal-account (non-org) repo, and the "Require merge queue" option is unavailable for that account type regardless of plan. See issue [#385](https://github.com/lddurbin/twelve_days_to_deming/issues/385) for the investigation; closed as won't-fix.
