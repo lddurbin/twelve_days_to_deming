@@ -288,58 +288,104 @@ figures:
     notes: "14 Points and Deadly Diseases vs Joiner Triangle bases table (green background)"
     output: "points-diseases-table.png"
 
+# ------ Clock Reads (read from the source page images, 2027-01-01) ------
+# Raw pacing-clock reads for issue #480, replacing the outline-page pilot
+# (PR #470). Unlike Days 2-8 these were not dictated by Lee: Claude located
+# every margin clock on printed pages 1-32 by scanning the page PNGs,
+# enlarged each one, and read it. Every icon was unambiguous at that size.
+# Lee confirmed all 26 reads on 2027-01-01.
+# They rise steadily through the day and match page 3's printed schedule
+# exactly (9:00am start, 12:45pm-1:45pm lunch, 5:45pm finish).
+#
+# Single clock column — no Stats-level fork. Page numbers are printed page
+# numbers, as in the qmd {#sec-pageN} anchors, NOT the File pages in the
+# Chapter Plan's `pages:` fields above (File page = printed page + 4).
+# Pages 2, 5, 9, 18, 20, 23, 28, 29, 31 and 32 carry no clock.
+clock_reads:
+  - { page: 1,  position: "top",    time: "9:00am" }
+  - { page: 3,  position: "two-thirds down", time: "9:15am", notes: "just above \"The 'Old Way' and the 'New Way'\"" }
+  - { page: 4,  position: "bottom", time: "9:30am" }
+  - { page: 6,  position: "bottom", time: "9:45am" }
+  - { page: 7,  position: "middle", time: "10:00am", notes: "end of Activity 9-c" }
+  - { page: 8,  position: "bottom", time: "10:15am" }
+  - { page: 10, position: "bottom", time: "10:30am" }
+  - { page: 11, position: "top",    time: "10:30am", notes: "start of Major Activity 9-e" }
+  - { page: 12, position: "four-fifths down", time: "11:00am", notes: "just above Stage 2" }
+  - { page: 12, position: "bottom", time: "11:25am" }
+  - { page: 13, position: "bottom", time: "12:00pm" }
+  - { page: 14, position: "bottom", time: "12:20pm" }
+  - { page: 15, position: "bottom", time: "12:45pm", notes: "end of morning session" }
+  - { page: 16, position: "top",    time: "1:45pm",  notes: "start of afternoon session" }
+  - { page: 17, position: "quarter down", time: "2:00pm", notes: "just above \"Sources of learning\"" }
+  - { page: 17, position: "bottom", time: "2:05pm" }
+  - { page: 19, position: "middle", time: "2:20pm",  notes: "just above Step 2" }
+  - { page: 21, position: "middle", time: "2:35pm",  notes: "just above \"Introductions to the System of Profound Knowledge\", where 06-introductions-to-the-system.qmd opens" }
+  - { page: 22, position: "three-quarters down", time: "2:45pm" }
+  - { page: 24, position: "quarter down", time: "3:00pm", notes: "just above Deming's May 1990 text" }
+  - { page: 25, position: "two-thirds down", time: "3:30pm", notes: "end of the May 1990 introduction" }
+  - { page: 26, position: "top",    time: "3:30pm" }
+  - { page: 27, position: "bottom", time: "3:45pm" }
+  - { page: 30, position: "top",    time: "3:45pm",  notes: "reached straight from p27" }
+  - { page: 30, position: "middle", time: "5:20pm",  notes: "after reading Balaji's \"Four Preludes and a Coda\"" }
+  - { page: 30, position: "two-thirds down", time: "5:45pm", notes: "end of Day 9, after DemDim pages 264-280" }
+
+# ------ session_minutes Computation (2027-01-01) ------
+# Method: PATTERNS.md's session_minutes rules. Where a chapter has no clock
+# on its first page, the clock closing the page before stands in for its
+# opening (Day 8 precedent).
+#
+#   chapter                              opening          next anchor       session_minutes
+#   introduction (p1)                    9:00am           none at p1/p2     unset — counted in a-system
+#   a-system (p2)                        9:00am (p1)      9:45am (p6)       45 — was 30
+#   activity-9c-and-org-charts (p7)      9:45am (p6)      10:30am (p11)     45 — was 60
+#   major-activity (p11)                 10:30am          1:45pm (p16)      unset — spans lunch
+#   of-profound-knowledge (p16)          1:45pm           2:35pm (p21)      50
+#   introductions-to-the-system (p21)    2:35pm           3:30pm (p26)      55
+#   out-of-hours (p26)                   3:30pm           5:45pm (day end)  135
+#
+# introduction and a-system share one 45-minute stretch (9:00-9:45am). No
+# clock marks where one ends and the other begins: the first after 9:00am
+# falls two-thirds down p3, well inside a-system. As in the pilot, and per
+# PATTERNS.md, the earlier chapter is left unset and a-system carries the
+# whole stretch.
+#
+# major-activity follows Days 4-6: unset where the next chapter opens after
+# lunch. Its own clocks do time it, though: 10:30am to 12:45pm, 135 minutes.
+#
+# out-of-hours is the day's last chapter, so the day-end clock closes it.
+# Its 135 minutes include the reading it sends you to: Balaji's Preludes
+# (3:45-5:20pm) and DemDim pages 264-280 (5:20-5:45pm). They don't include
+# the out-of-hours work itself, which is done between Days 9 and 10.
+
 # ------ Context Notes ------
 context_notes: |
-  Schedule from page 3 (approximate), with clock-icon times read from that
-  page (2026-07-31, first pilot of the clock-extraction mechanism —
-  see workflow/PATTERNS.md's "session_minutes" section):
+  Schedule from page 3:
   - 9:00am-12:45pm; 1:45pm-5:45pm
-  - [9:00] Introduction (p 1); A SYSTEM ... (p 2); What ignited Japan? (p 3)
+  - Introduction (p 1); A SYSTEM ... (p 2); What ignited Japan? (p 3)
   - The "Old Way" and the "New Way" (p 3) — Pauses 9-a and 9-b
-  - [9:30] "A dynamic scientific process of acquiring knowledge" (p 5)
+  - "A dynamic scientific process of acquiring knowledge" (p 5)
   - Activity 9-c (p 7 [WB 142])
-  - [10:00] Organisation charts — vertical or horizontal? (p 7) — Pause 9-d
+  - Organisation charts — vertical or horizontal? (p 7) — Pause 9-d
   - Where's the fault? (p 9); Some notes from friends (p 10)
-  - [10:30] Major Activity 9-e (p 11 [WB 144]); Stage 1 (p 12)
-  - [11:00] Stage 2 (p 12); [11:30] Stage 3 (p 13);
-    [12:00] Stage 4 (p 14); [12:30] Stage 5 (p 15)
-  - [~12:45, end of morning session — no separate heading]
-  - [~1:45, low confidence] ... OF PROFOUND KNOWLEDGE; Our "12 Days" — what's left? (p 16)
+  - Major Activity 9-e (p 11 [WB 144]); Stage 1 (p 12)
+  - Stage 2 (p 12); Stage 3 (p 13); Stage 4 (p 14); Stage 5 (p 15)
+  - [end of morning session]
+  - ... OF PROFOUND KNOWLEDGE; Our "12 Days" — what's left? (p 16)
   - Development of "Profound Knowledge"; Sources of learning (p 17)
   - Guidance for the Second Project (Days 10 and 11) (p 18)
-  - [not reliably read] Introductions to the System of Profound Knowledge (p 21)
-  - [not reliably read] "Out-of-hours" preparation for the Second Project (p 26)
-  - "Out-of-hours" note (p 30)
+  - Introductions to the System of Profound Knowledge (p 21)
+  - "Out-of-hours" preparation for the Second Project (p 26)
+  - "Out-of-hours" note; "Four Preludes and a Coda" (p 30)
+  - DemDim pages 264-280 (p 30)
 
-  Clock-extraction pilot notes (2026-07-31): read from the "OUTLINE OF
-  TODAY'S WORK" page (L.Day.9.15Feb22_page_003.png), cross-checked where
-  possible against individual body-page corner clocks (confirmed on
-  page_005.png for the Introduction chapter: also 9:00, matching the
-  outline). Morning readings (9:00 through 12:30, one clean 30-min step
-  per outline line) are high-confidence: unambiguous hand separation,
-  and independently cross-checked against the printed "9.00am" start and
-  the corner-clock match. Afternoon readings are low-confidence: the
-  hour/minute hands sit close enough together on several afternoon icons
-  that neither careful zoomed visual reading nor pixel-angle analysis
-  (attempted, but undermined by contamination from adjacent icons in
-  this tightly-packed column) could resolve them reliably. Only two
-  chapters ended up with enough resolution for a trustworthy
-  session_minutes value:
-  - a-system: opens at the same 9:00 anchor as introduction (both sit
-    under the outline's first line item — the source doesn't distinguish
-    them at chapter granularity), but its own next-chapter gap (to
-    9:30) is clean → session_minutes: 30.
-  - activity-9c-and-organisation-charts: opens at 9:30, next chapter
-    (major-activity) opens at 10:30 → session_minutes: 60.
-  introduction is left unset (shares a-system's anchor — zero
-  measurable gap, not a trustworthy non-zero value). major-activity is
-  left unset (its gap to of-profound-knowledge spans the lunch break).
-  of-profound-knowledge and introductions-to-the-system are left unset
-  despite having outline entries, because the specific clock reads
-  needed for their gaps are the low-confidence afternoon ones above.
-  out-of-hours is left unset (last chapter of the day, no next anchor).
-  Revisit if body-page corner clocks for the afternoon pages turn out
-  to be clearer than the outline page's afternoon column.
+  Clock-extraction pilot notes (2026-07-31, superseded — see Clock Reads):
+  the first pass (PR #470) read the clock column on that page as if each
+  icon timed the line beside it, and shipped a-system: 30 and
+  activity-9c-and-organisation-charts: 60. The column is really a fixed
+  half-hour scale running down the page (9:00, 9:30, 10:00 ...), which is
+  why it is identical from day to day; items sit against it only roughly.
+  The hands were also too small and tightly packed to read reliably in the
+  afternoon. Don't take session_minutes from it.
 
   Key themes: Day 9 marks the transition from the practical "New Climate"
   topics (Day 8) to the theoretical foundations of Deming's teaching.
