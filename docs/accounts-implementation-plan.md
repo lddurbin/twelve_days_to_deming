@@ -1,6 +1,6 @@
 # Accounts and saved notes — implementation plan
 
-_Last updated: 2026-12-28_
+_Last updated: 2027-01-02_
 
 Implementation plan for the accounts feature, following the closed groundwork epic
 ([#529](https://github.com/lddurbin/twelve_days_to_deming/issues/529)). It converts three
@@ -128,7 +128,9 @@ thing cookie note §2 was written to avoid. And keeping the vendor behind an own
 means it stays swappable rather than becoming load-bearing on the client.
 
 **The session cookie is an opaque random identifier**, resolved server-side against a `sessions`
-row holding the Supabase tokens. A sealed/encrypted cookie carrying the tokens directly was
+row. That row holds a hash of the identifier, so a leaked copy of the database can't be used to
+sign in, and no Supabase tokens, because the site signs its own from the user id (#691, #695,
+changed 2027-01-02). A sealed/encrypted cookie carrying the tokens directly was
 considered — it avoids a lookup per request — and rejected because cookie note §1 commits to
 "an opaque, random session identifier and nothing else", and a lookup per request is free at
 this traffic level.
